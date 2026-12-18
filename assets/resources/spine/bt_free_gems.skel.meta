@@ -1,0 +1,14 @@
+{
+  "ver": "1.2.7",
+  "importer": "spine-data",
+  "imported": true,
+  "uuid": "3e35fbe3-6770-4250-b52b-e1bf083a0ceb",
+  "files": [
+    ".bin",
+    ".json"
+  ],
+  "subMetas": {},
+  "userData": {
+    "atlasUuid": "b9a2825d-984b-4f0b-bdb0-03e9d6e26057"
+  }
+}

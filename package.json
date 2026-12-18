@@ -1,0 +1,15 @@
+{
+  "name": "植物大战僵尸3.8.6",
+  "uuid": "c9d9039d-f885-483d-ba4b-3ddbe05b02e8",
+  "creator": {
+    "version": "3.8.6",
+    "registry": {
+      "remote": {}
+    },
+    "dependencies": {
+      "plugin-import-2x": "1.1.10"
+    }
+  },
+  "_sourceId": "09105133-df20-4241-afd6-cb02aad711dc",
+  "_storeId": "ace1bfb03236faf34c621833112d1cbd"
+}
