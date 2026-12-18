@@ -151,9 +151,9 @@
     "_dstBlendFactor": 4,
     "_color": {
       "__type__": "cc.Color",
-      "r": 0,
-      "g": 0,
-      "b": 0,
+      "r": 14,
+      "g": 12,
+      "b": 36,
       "a": 255
     },
     "_spriteFrame": {
@@ -1265,9 +1265,9 @@
     "_dstBlendFactor": 4,
     "_color": {
       "__type__": "cc.Color",
-      "r": 249,
-      "g": 252,
-      "b": 235,
+      "r": 54,
+      "g": 56,
+      "b": 93,
       "a": 255
     },
     "_spriteFrame": {
@@ -1791,36 +1791,33 @@
     "_color": {
       "__type__": "cc.Color",
       "r": 255,
-      "g": 255,
-      "b": 255,
+      "g": 224,
+      "b": 151,
       "a": 255
     },
-    "_string": "游戏设置",
+    "_string": "花园设置",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
-    "_actualFontSize": 46,
-    "_fontSize": 46,
+    "_actualFontSize": 39,
+    "_fontSize": 39,
     "_fontFamily": "Arial",
     "_lineHeight": 46,
     "_overflow": 0,
     "_enableWrapText": true,
-    "_font": {
-      "__uuid__": "78e6d26a-d021-47fc-a7c0-14fee21869e1",
-      "__expectedType__": "cc.BitmapFont"
-    },
-    "_isSystemFontUsed": false,
+    "_font": null,
+    "_isSystemFontUsed": true,
     "_spacingX": 0,
     "_isItalic": false,
-    "_isBold": false,
+    "_isBold": true,
     "_isUnderline": false,
     "_underlineHeight": 0,
     "_cacheMode": 0,
-    "_enableOutline": false,
+    "_enableOutline": true,
     "_outlineColor": {
       "__type__": "cc.Color",
-      "r": 0,
-      "g": 0,
-      "b": 0,
+      "r": 33,
+      "g": 22,
+      "b": 48,
       "a": 255
     },
     "_outlineWidth": 2,
@@ -2104,8 +2101,8 @@
     "_color": {
       "__type__": "cc.Color",
       "r": 255,
-      "g": 255,
-      "b": 255,
+      "g": 247,
+      "b": 229,
       "a": 255
     },
     "_string": "音乐",
@@ -2291,8 +2288,8 @@
     "_color": {
       "__type__": "cc.Color",
       "r": 255,
-      "g": 255,
-      "b": 255,
+      "g": 247,
+      "b": 229,
       "a": 255
     },
     "_string": "音效",

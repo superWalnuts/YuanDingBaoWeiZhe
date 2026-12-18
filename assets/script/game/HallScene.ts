@@ -262,10 +262,15 @@ export default class HallScene extends BaseUI {
         .start();
     }
 
-    // 关卡信息
+    this.refreshWaveLabels();
+  }
+
+  private refreshWaveLabels() {
+    const level = Math.min(Data.user.lv, MAX_LEVEL);
+    const wave = DB_level[`${level}_${Data.user.wave}`];
     this.SetText("lbl_cur_lv", Data.user.lv + "");
-    this.SetText("lbl_waves", Data.user.wave + "/" + this.wave_info[2]);
-    this.SetText("lbl_pre_lv", Data.user.lv - 1 + "");
+    this.SetText("lbl_waves", wave ? `${Data.user.wave}/${wave[2]}` : "");
+    this.SetText("lbl_pre_lv", Data.user.lv > 1 ? String(Data.user.lv - 1) : "");
     this.SetText("lbl_nex_lv", Data.user.lv + 1 + "");
   }
   public path: Vec3[] = [];
@@ -376,6 +381,7 @@ export default class HallScene extends BaseUI {
     itemDrag.setPosition(localPos);
   }
   async start() {
+    this.refreshWaveLabels();
     await PoolMgr.Instance().loadPrefabs();
 
     this.hidemergetips();
@@ -816,7 +822,7 @@ export default class HallScene extends BaseUI {
             if (this.items[i].datacopy) tmp++;
           }
           if (tmp <= 2) {
-            MsgHints.show("植物数量过少不能删除");
+            MsgHints.show("魔菇太少，暂时不能回收");
             if (this.item_drag.linkItem)
               this.item_drag.linkItem.setItemData(this.item_drag.datacopy);
             this.item_drag.linkItem = null;
@@ -824,7 +830,7 @@ export default class HallScene extends BaseUI {
             return;
           }
           if (this.item_drag.datacopy.lv >= Data.user.GetMaxLv()) {
-            MsgHints.show("最高等级植物就不删除了吧！");
+            MsgHints.show("不能回收最高等级的魔菇");
             if (this.item_drag.linkItem)
               this.item_drag.linkItem.setItemData(this.item_drag.datacopy);
             this.item_drag.linkItem = null;
@@ -1100,7 +1106,7 @@ export default class HallScene extends BaseUI {
         const btnDelete = this.GetGameObject("btn_delete");
         if (btnDelete) {
           const uiOp = btnDelete.getComponent(UIOpacity);
-          if (uiOp && uiOp.opacity == 255) MsgHints.show("拖动到这里卖出");
+          if (uiOp && uiOp.opacity == 255) MsgHints.show("拖到这里回收魔菇，换取金币");
         }
         break;
     }

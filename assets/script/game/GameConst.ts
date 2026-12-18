@@ -1,7 +1,7 @@
 // //游戏倍数
 
 import { _decorator } from 'cc';
-export const GAME_NAME = "PVSZ"
+export const GAME_NAME = "园丁保卫者"
 
 export default class GameConst {
     public static local_data_key = "PVSZ1001"; //本地缓存key

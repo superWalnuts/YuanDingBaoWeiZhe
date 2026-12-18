@@ -72,13 +72,13 @@ export default class AdLayer extends BaseUI {
         if (iconAngre) iconAngre.active = e == EADLAYER.DOUBLE_ATT;
 
         if (this.type == EADLAYER.AUTO_COM) {
-            this.SetText("lbl_effect", "增加" + add_time_auto_com + "分钟自动合成时间");
+            this.SetText("lbl_effect", `魔菇自动合成 +${add_time_auto_com} 分钟`);
         } else if (this.type == EADLAYER.DOUBLE_ATT) {
-            this.SetText("lbl_effect", "增加" + add_time_double_att + "分钟持续时间");
+            this.SetText("lbl_effect", `双倍攻速 +${add_time_double_att} 分钟`);
         } else if (this.type == EADLAYER.DOUBLE_INCOME) {
-            this.SetText("lbl_effect", "增加" + add_time_double_income + "分钟双倍收益时间");
+            this.SetText("lbl_effect", `双倍金币 +${add_time_double_income} 分钟`);
         } else if (this.type == EADLAYER.DROP_PLANT) {
-            this.SetText("lbl_effect", "增加" + add_time_drop_plant + "分钟植物快速掉落时间");
+            this.SetText("lbl_effect", `花盆加速掉落 +${add_time_drop_plant} 分钟`);
         }
     }
 

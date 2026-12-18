@@ -8,6 +8,7 @@ import Data from '../../script/manager/Data';
 import PoolMgr from "../../script/manager/PoolMgr";
 import Http from "../../script/utils/HTTP";
 import Utils from "../../script/utils/Utils";
+import { GAME_NAME } from "../../script/game/GameConst";
 
 @ccclass('Loading')
 export default class Loading extends BaseUI {
@@ -21,6 +22,9 @@ export default class Loading extends BaseUI {
     }
 
     async onLoad() {
+        if (sys.isBrowser && typeof document !== 'undefined') {
+            document.title = GAME_NAME;
+        }
         Http.sendRequest("get_server_time", {}, (ret: any) => {
             console.log("get_server_time:", ret, ret.time);
             Utils.setServerTime(ret.time);
@@ -40,9 +44,9 @@ export default class Loading extends BaseUI {
         this.startLoginAction();
 
         let descs = [
-            "初次加载时间可能会较长，请耐心等待....",
-            "有一天，花朵王国里来了一群僵尸...",
-            "花园保卫战即将打响，快去帮助花朵们抵御入侵！"
+            "正在点亮花园里的月灯……",
+            "夜行怪正沿着石路，向花园大门靠近。",
+            "拖动两株同级魔菇，合成更强的守卫！"
         ];
         let index = 0;
         const btnRestart = this.GetGameObject("btn_rstart");

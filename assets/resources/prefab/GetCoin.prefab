@@ -298,9 +298,9 @@
     "_dstBlendFactor": 4,
     "_color": {
       "__type__": "cc.Color",
-      "r": 247,
-      "g": 190,
-      "b": 56,
+      "r": 255,
+      "g": 224,
+      "b": 151,
       "a": 255
     },
     "_useOriginalSize": false,

@@ -69,12 +69,9 @@ export default class Bullet extends BaseUI {
             sp.spriteFrame = spriteFrame;
         }
 
-        const trail2 = this.GetGameObject("trail2");
-        if (trail2 && trail2.isValid) {
-            const colorHex = String(DB_plant[plantlv - 1][9]);
-            trail2.getComponent('UIRenderer' as any) && ((trail2.getComponent('UIRenderer' as any) as any).color = new Color().fromHEX(colorHex));
-            const spComp = trail2.getComponent('Sprite' as any) as any;
-            if (spComp) spComp.color = new Color().fromHEX(colorHex);
+        const trail = this.GetSprite("trail2");
+        if (trail && trail.isValid) {
+            trail.color = new Color().fromHEX(String(DB_plant[plantlv - 1][9]));
         }
     }
 }

@@ -663,8 +663,8 @@
     "_color": {
       "__type__": "cc.Color",
       "r": 255,
-      "g": 255,
-      "b": 255,
+      "g": 247,
+      "b": 229,
       "a": 255
     },
     "_string": "5",
@@ -1226,37 +1226,34 @@
     "_dstBlendFactor": 4,
     "_color": {
       "__type__": "cc.Color",
-      "r": 247,
-      "g": 190,
-      "b": 56,
+      "r": 255,
+      "g": 224,
+      "b": 151,
       "a": 255
     },
-    "_string": "描述描述描述描述描述描述描述描述描述",
+    "_string": "青露孢子 · 减速",
     "_horizontalAlign": 0,
     "_verticalAlign": 1,
-    "_actualFontSize": 21,
-    "_fontSize": 21,
+    "_actualFontSize": 19,
+    "_fontSize": 19,
     "_fontFamily": "Arial",
     "_lineHeight": 22,
     "_overflow": 3,
     "_enableWrapText": true,
-    "_font": {
-      "__uuid__": "78e6d26a-d021-47fc-a7c0-14fee21869e1",
-      "__expectedType__": "cc.BitmapFont"
-    },
-    "_isSystemFontUsed": false,
-    "_spacingX": -3,
+    "_font": null,
+    "_isSystemFontUsed": true,
+    "_spacingX": 0,
     "_isItalic": false,
-    "_isBold": false,
+    "_isBold": true,
     "_isUnderline": false,
     "_underlineHeight": 0,
     "_cacheMode": 0,
-    "_enableOutline": false,
+    "_enableOutline": true,
     "_outlineColor": {
       "__type__": "cc.Color",
-      "r": 0,
-      "g": 0,
-      "b": 0,
+      "r": 33,
+      "g": 22,
+      "b": 48,
       "a": 255
     },
     "_outlineWidth": 2,
@@ -1414,8 +1411,8 @@
     "_color": {
       "__type__": "cc.Color",
       "r": 255,
-      "g": 255,
-      "b": 255,
+      "g": 247,
+      "b": 229,
       "a": 255
     },
     "_string": "lbl_power",
@@ -1600,9 +1597,9 @@
     "_dstBlendFactor": 4,
     "_color": {
       "__type__": "cc.Color",
-      "r": 255,
+      "r": 172,
       "g": 255,
-      "b": 255,
+      "b": 242,
       "a": 255
     },
     "_string": "lbl_cd",
@@ -2176,8 +2173,8 @@
     "_color": {
       "__type__": "cc.Color",
       "r": 255,
-      "g": 255,
-      "b": 255,
+      "g": 247,
+      "b": 229,
       "a": 255
     },
     "_string": "1",
@@ -2200,9 +2197,9 @@
     "_enableOutline": true,
     "_outlineColor": {
       "__type__": "cc.Color",
-      "r": 0,
-      "g": 0,
-      "b": 0,
+      "r": 33,
+      "g": 22,
+      "b": 48,
       "a": 255
     },
     "_outlineWidth": 1,
@@ -2709,9 +2706,9 @@
     "_dstBlendFactor": 4,
     "_color": {
       "__type__": "cc.Color",
-      "r": 255,
-      "g": 255,
-      "b": 255,
+      "r": 63,
+      "g": 28,
+      "b": 41,
       "a": 255
     },
     "_string": "1",
@@ -3288,8 +3285,8 @@
     "_color": {
       "__type__": "cc.Color",
       "r": 255,
-      "g": 255,
-      "b": 255,
+      "g": 247,
+      "b": 229,
       "a": 255
     },
     "_string": "免费",
@@ -3312,9 +3309,9 @@
     "_enableOutline": true,
     "_outlineColor": {
       "__type__": "cc.Color",
-      "r": 0,
-      "g": 0,
-      "b": 0,
+      "r": 33,
+      "g": 22,
+      "b": 48,
       "a": 255
     },
     "_outlineWidth": 1,
@@ -3878,8 +3875,8 @@
     "_color": {
       "__type__": "cc.Color",
       "r": 255,
-      "g": 255,
-      "b": 255,
+      "g": 247,
+      "b": 229,
       "a": 255
     },
     "_string": "1",
@@ -4800,8 +4797,8 @@
     "_color": {
       "__type__": "cc.Color",
       "r": 255,
-      "g": 255,
-      "b": 255,
+      "g": 247,
+      "b": 229,
       "a": 255
     },
     "_string": "1",
@@ -5364,36 +5361,33 @@
     "_color": {
       "__type__": "cc.Color",
       "r": 255,
-      "g": 255,
-      "b": 255,
+      "g": 224,
+      "b": 151,
       "a": 255
     },
-    "_string": "描述描述描述描述描述描述描述描述描述",
+    "_string": "青露孢子 · 减速",
     "_horizontalAlign": 0,
     "_verticalAlign": 1,
-    "_actualFontSize": 0,
-    "_fontSize": 21,
+    "_actualFontSize": 19,
+    "_fontSize": 19,
     "_fontFamily": "Arial",
     "_lineHeight": 22,
     "_overflow": 3,
     "_enableWrapText": true,
-    "_font": {
-      "__uuid__": "78e6d26a-d021-47fc-a7c0-14fee21869e1",
-      "__expectedType__": "cc.BitmapFont"
-    },
-    "_isSystemFontUsed": false,
-    "_spacingX": -3,
+    "_font": null,
+    "_isSystemFontUsed": true,
+    "_spacingX": 0,
     "_isItalic": false,
-    "_isBold": false,
+    "_isBold": true,
     "_isUnderline": false,
     "_underlineHeight": 0,
     "_cacheMode": 0,
-    "_enableOutline": false,
+    "_enableOutline": true,
     "_outlineColor": {
       "__type__": "cc.Color",
-      "r": 0,
-      "g": 0,
-      "b": 0,
+      "r": 33,
+      "g": 22,
+      "b": 48,
       "a": 255
     },
     "_outlineWidth": 2,
@@ -5550,9 +5544,9 @@
     "_dstBlendFactor": 4,
     "_color": {
       "__type__": "cc.Color",
-      "r": 0,
-      "g": 0,
-      "b": 0,
+      "r": 255,
+      "g": 247,
+      "b": 229,
       "a": 255
     },
     "_string": "lbl_power",
@@ -5737,9 +5731,9 @@
     "_dstBlendFactor": 4,
     "_color": {
       "__type__": "cc.Color",
-      "r": 0,
-      "g": 0,
-      "b": 0,
+      "r": 172,
+      "g": 255,
+      "b": 242,
       "a": 255
     },
     "_string": "lbl_cd",
@@ -6313,8 +6307,8 @@
     "_color": {
       "__type__": "cc.Color",
       "r": 255,
-      "g": 255,
-      "b": 255,
+      "g": 247,
+      "b": 229,
       "a": 255
     },
     "_string": "1",
@@ -6340,9 +6334,9 @@
     "_enableOutline": true,
     "_outlineColor": {
       "__type__": "cc.Color",
-      "r": 0,
-      "g": 0,
-      "b": 0,
+      "r": 33,
+      "g": 22,
+      "b": 48,
       "a": 255
     },
     "_outlineWidth": 1,

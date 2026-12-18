@@ -116,11 +116,11 @@ export default class ShopItem extends BaseUI {
         let str = "";
         if (bhide) value = "?";
         if (skilltype == 1) {
-            str = "技能:" + value + "%的几率触发减速目标1秒";
+            str = `青露孢子 · ${value}% 几率减速 1 秒`;
         } else if (skilltype == 2) {
-            str = "技能:" + value + "%几率对目标造成双倍伤害";
+            str = `焰心种子 · ${value}% 几率造成双倍伤害`;
         } else if (skilltype == 3) {
-            str = "技能:" + value + "%几率冰冻目标1秒";
+            str = `霜月冰晶 · ${value}% 几率冰冻 1 秒`;
         }
 
         const lblName = this._findInChildren(node, "lbl_name");

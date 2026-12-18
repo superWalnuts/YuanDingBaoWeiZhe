@@ -192,9 +192,9 @@
     "_far": 4096,
     "_color": {
       "__type__": "cc.Color",
-      "r": 0,
-      "g": 0,
-      "b": 0,
+      "r": 6,
+      "g": 13,
+      "b": 44,
       "a": 255
     },
     "_depth": 1,
@@ -1093,12 +1093,12 @@
     "_dstBlendFactor": 4,
     "_color": {
       "__type__": "cc.Color",
-      "r": 0,
-      "g": 255,
-      "b": 153,
+      "r": 255,
+      "g": 247,
+      "b": 229,
       "a": 255
     },
-    "_string": "初次加载时间可能会较长，请耐心等待....",
+    "_string": "正在点亮花园里的月灯……",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
     "_actualFontSize": 0,
@@ -1111,16 +1111,16 @@
     "_isSystemFontUsed": true,
     "_spacingX": 0,
     "_isItalic": false,
-    "_isBold": false,
+    "_isBold": true,
     "_isUnderline": false,
     "_underlineHeight": 0,
     "_cacheMode": 0,
     "_enableOutline": true,
     "_outlineColor": {
       "__type__": "cc.Color",
-      "r": 0,
-      "g": 0,
-      "b": 0,
+      "r": 33,
+      "g": 22,
+      "b": 48,
       "a": 255
     },
     "_outlineWidth": 1,
@@ -1262,9 +1262,9 @@
     "_dstBlendFactor": 4,
     "_color": {
       "__type__": "cc.Color",
-      "r": 94,
-      "g": 255,
-      "b": 4,
+      "r": 255,
+      "g": 247,
+      "b": 229,
       "a": 255
     },
     "_string": "重新加载",
@@ -1288,8 +1288,8 @@
     "_outlineColor": {
       "__type__": "cc.Color",
       "r": 33,
-      "g": 37,
-      "b": 31,
+      "g": 22,
+      "b": 48,
       "a": 255
     },
     "_outlineWidth": 1,

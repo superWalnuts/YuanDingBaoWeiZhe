@@ -154,9 +154,9 @@
     "_dstBlendFactor": 4,
     "_color": {
       "__type__": "cc.Color",
-      "r": 0,
-      "g": 0,
-      "b": 0,
+      "r": 14,
+      "g": 12,
+      "b": 36,
       "a": 255
     },
     "_spriteFrame": {
@@ -650,8 +650,8 @@
     "_color": {
       "__type__": "cc.Color",
       "r": 255,
-      "g": 255,
-      "b": 255,
+      "g": 224,
+      "b": 151,
       "a": 255
     },
     "_string": "10000",
@@ -902,9 +902,9 @@
     "_dstBlendFactor": 4,
     "_color": {
       "__type__": "cc.Color",
-      "r": 255,
-      "g": 255,
-      "b": 255,
+      "r": 63,
+      "g": 28,
+      "b": 41,
       "a": 255
     },
     "_string": "领 取",
@@ -930,9 +930,9 @@
     "_enableOutline": true,
     "_outlineColor": {
       "__type__": "cc.Color",
-      "r": 0,
-      "g": 0,
-      "b": 0,
+      "r": 255,
+      "g": 226,
+      "b": 126,
       "a": 255
     },
     "_outlineWidth": 1,
@@ -1107,9 +1107,9 @@
     "_dstBlendFactor": 4,
     "_color": {
       "__type__": "cc.Color",
-      "r": 255,
+      "r": 182,
       "g": 255,
-      "b": 255,
+      "b": 241,
       "a": 255
     },
     "_string": "10000",
@@ -1135,9 +1135,9 @@
     "_enableOutline": false,
     "_outlineColor": {
       "__type__": "cc.Color",
-      "r": 0,
-      "g": 0,
-      "b": 0,
+      "r": 33,
+      "g": 22,
+      "b": 48,
       "a": 255
     },
     "_outlineWidth": 2,
