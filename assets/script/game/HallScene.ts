@@ -11,6 +11,7 @@ import {
   Sprite,
   SpriteFrame,
   UITransform,
+  Label,
 } from "cc";
 const { ccclass, property } = _decorator;
 
@@ -267,11 +268,266 @@ export default class HallScene extends BaseUI {
 
   private refreshWaveLabels() {
     const level = Math.min(Data.user.lv, MAX_LEVEL);
-    const wave = DB_level[`${level}_${Data.user.wave}`];
-    this.SetText("lbl_cur_lv", Data.user.lv + "");
-    this.SetText("lbl_waves", wave ? `${Data.user.wave}/${wave[2]}` : "");
-    this.SetText("lbl_pre_lv", Data.user.lv > 1 ? String(Data.user.lv - 1) : "");
-    this.SetText("lbl_nex_lv", Data.user.lv + 1 + "");
+    const waveInfo =
+      DB_level[`${level}_${Data.user.wave}`] || DB_level[`${level}_1`];
+    const total = waveInfo ? waveInfo[2] : 1;
+
+    this.SetText("lbl_level", `第${Data.user.lv}关`);
+    this.tuneLevelLabel();
+    this.layoutAllWaves(Math.max(total, 1), Data.user.wave);
+  }
+  private waveSmalls: Node[] = [];
+  private waveLinks: Node[] = [];
+  private waveRow: Node | null = null;
+  private waveRowReady = false;
+  private readonly waveRowScale = 0.7;
+  private tuneLevelLabel() {
+    const title = this.GetGameObject("lbl_level");
+    if (!title) return;
+    const label = title.getComponent(Label);
+    if (label) {
+      label.fontSize = 34;
+      label.lineHeight = 42;
+      label.outlineWidth = 2;
+    }
+    const transform = title.getComponent(UITransform);
+    if (transform) transform.setContentSize(240, 50);
+  }
+  private readonly waveLinkKeep = [
+    "arrow14",
+    "arrow6",
+    "arrow13",
+    "arrow3",
+    "arrow",
+    "arrow9",
+  ];
+  private readonly waveLinkHide = [
+    "arrow16",
+    "arrow5",
+    "arrow15",
+    "arrow4",
+    "arrow8",
+    "arrow10",
+    "arrow2",
+    "arrow11",
+    "arrow7",
+    "arrow12",
+  ];
+  private ensureWaveRow() {
+    if (this.waveRowReady) return;
+    const root = this.GetGameObject("node_wave");
+    const small = this.GetGameObject("lvl_small");
+    const small2 = this.GetGameObject("lvl_small copy");
+    const arrow = this.GetGameObject("fx_arrow");
+    const big = this.GetGameObject("lvl_big");
+    if (!root || !small || !small2 || !arrow || !big) return;
+
+    const row = new Node("wave_row");
+    row.layer = root.layer;
+    row.setParent(root);
+    row.setScale(this.waveRowScale, this.waveRowScale, 1);
+    this.waveRow = row;
+    small.setParent(row);
+    small2.setParent(row);
+    big.setParent(row);
+    arrow.setParent(row);
+
+    this.waveSmalls = [small, small2];
+    for (let i = 0; i < 2; i++) {
+      const extra = instantiate(small);
+      extra.name = `lvl_wave_${i}`;
+      extra.parent = row;
+      this.waveSmalls.push(extra);
+    }
+    this.waveLinks = [arrow];
+    for (let i = 0; i < 3; i++) {
+      const extra = instantiate(arrow);
+      extra.name = `fx_wave_link_${i}`;
+      extra.parent = row;
+      this.waveLinks.push(extra);
+    }
+    this.waveRowReady = true;
+  }
+  private layoutAllWaves(total: number, wave: number) {
+    this.ensureWaveRow();
+    const big = this.GetGameObject("lvl_big");
+    if (!big || !this.waveRowReady) return;
+
+    const count = Math.max(1, Math.min(total, this.waveSmalls.length + 1));
+    const current = Math.min(Math.max(wave, 1), count);
+    const spacing = 77;
+    const badges: Node[] = [];
+    let smallUsed = 0;
+    for (let i = 1; i <= count; i++) {
+      const badge = i === current ? big : this.waveSmalls[smallUsed++];
+      badge.active = true;
+      const passed = i < current;
+      const boss = i === count;
+      const label = this.badgeLabel(badge);
+      if (label) {
+        label.string = `${i}`;
+        label.node.active = !passed && !boss;
+      }
+      this.syncPassedWave(badge, passed);
+      this.syncBossWave(badge, boss && !passed);
+      badges.push(badge);
+    }
+    for (let i = smallUsed; i < this.waveSmalls.length; i++) {
+      this.waveSmalls[i].active = false;
+    }
+
+    const mid = (count - 1) / 2;
+    for (let i = 0; i < count; i++) {
+      badges[i].setPosition((i - mid) * spacing, 0, 0);
+    }
+    let min = Infinity;
+    let max = -Infinity;
+    for (const badge of badges) {
+      const transform = badge.getComponent(UITransform);
+      const half = transform
+        ? (transform.contentSize.width * Math.abs(badge.scale.x)) / 2
+        : 0;
+      min = Math.min(min, badge.position.x - half);
+      max = Math.max(max, badge.position.x + half);
+    }
+    const offset = Number.isFinite(min) ? -(min + max) / 2 : 0;
+    for (const badge of badges) {
+      badge.setPosition(badge.position.x + offset, 0, 0);
+    }
+
+    for (let i = 0; i < this.waveLinks.length; i++) {
+      const link = this.waveLinks[i];
+      if (i >= count - 1) {
+        link.active = false;
+        continue;
+      }
+      link.active = true;
+      link.setScale(0.5, 0.5, 0.5);
+      const gapMid = (badges[i].position.x + badges[i + 1].position.x) / 2;
+      link.setPosition(gapMid + 16.775, 1.05, 0);
+      link.setSiblingIndex(0);
+      this.trimWaveLink(link);
+    }
+    const title = this.GetGameObject("lbl_level");
+    for (const badge of badges) {
+      badge.setSiblingIndex(badge.parent.children.length - 1);
+    }
+    if (title) title.setSiblingIndex(title.parent.children.length - 1);
+  }
+  private waveCrossFrame: SpriteFrame | null = null;
+  private waveCrossLoading = false;
+  private badgeLabel(badge: Node): Label | null {
+    for (const child of badge.children) {
+      const label = child.getComponent(Label);
+      if (label) return label;
+    }
+    return null;
+  }
+  private syncPassedWave(badge: Node, passed: boolean) {
+    const icon = badge.getComponent(Sprite);
+    if (icon) {
+      if (icon.customMaterial) icon.customMaterial = null;
+      icon.grayscale = passed;
+    }
+    let mark = badge.getChildByName("wave_cross");
+    if (!passed) {
+      if (mark) mark.active = false;
+      return;
+    }
+    if (!mark) {
+      mark = new Node("wave_cross");
+      mark.layer = badge.layer;
+      const transform = mark.addComponent(UITransform);
+      transform.setContentSize(20, 26);
+      const sprite = mark.addComponent(Sprite);
+      sprite.sizeMode = Sprite.SizeMode.CUSTOM;
+      mark.setParent(badge);
+      mark.setPosition(0, 0, 0);
+      if (this.waveCrossFrame) sprite.spriteFrame = this.waveCrossFrame;
+      else this.loadWaveCross();
+    }
+    mark.active = true;
+    mark.setSiblingIndex(badge.children.length - 1);
+  }
+  private waveSkullFrame: SpriteFrame | null = null;
+  private waveSkullLoading = false;
+  private syncBossWave(badge: Node, boss: boolean) {
+    let mark = badge.getChildByName("wave_skull");
+    if (!boss) {
+      if (mark) mark.active = false;
+      return;
+    }
+    const width = 20;
+    const height = 26;
+    if (!mark) {
+      mark = new Node("wave_skull");
+      mark.layer = badge.layer;
+      mark.addComponent(UITransform);
+      const sprite = mark.addComponent(Sprite);
+      sprite.sizeMode = Sprite.SizeMode.CUSTOM;
+      mark.setParent(badge);
+      mark.setPosition(0, 0, 0);
+      if (this.waveSkullFrame) sprite.spriteFrame = this.waveSkullFrame;
+      else this.loadWaveSkull();
+    }
+    mark.getComponent(UITransform)?.setContentSize(width, height);
+    mark.active = true;
+    mark.setSiblingIndex(badge.children.length - 1);
+  }
+  private loadWaveSkull() {
+    if (this.waveSkullFrame || this.waveSkullLoading) return;
+    this.waveSkullLoading = true;
+    Utils.loadRes("texture/wave_boss_skull", SpriteFrame).then((frame: SpriteFrame) => {
+      this.waveSkullLoading = false;
+      if (!frame || !this.node?.isValid) return;
+      this.waveSkullFrame = frame;
+      const row = this.waveRow;
+      if (!row) return;
+      for (const child of row.children) {
+        const sprite = child.getChildByName("wave_skull")?.getComponent(Sprite);
+        if (sprite) sprite.spriteFrame = frame;
+      }
+    });
+  }
+  private loadWaveCross() {
+    if (this.waveCrossFrame || this.waveCrossLoading) return;
+    this.waveCrossLoading = true;
+    Utils.loadRes("texture/wave_pass_cross", SpriteFrame).then((frame: SpriteFrame) => {
+      this.waveCrossLoading = false;
+      if (!frame || !this.node?.isValid) return;
+      this.waveCrossFrame = frame;
+      const row = this.waveRow;
+      if (!row) return;
+      for (const child of row.children) {
+        const sprite = child.getChildByName("wave_cross")?.getComponent(Sprite);
+        if (sprite) sprite.spriteFrame = frame;
+      }
+    });
+  }
+  private playSpineLoop(name: string, anim: string) {
+    const skeleton = this.GetSkeleton(name);
+    if (!skeleton || typeof skeleton.setAnimation !== "function") return;
+    const entry =
+      typeof skeleton.getCurrent === "function" ? skeleton.getCurrent(0) : null;
+    const playing = entry && entry.animation ? entry.animation.name : "";
+    if (playing === anim) return;
+    skeleton.setAnimation(0, anim, true);
+  }
+  private trimWaveLink(link: Node) {
+    const skeleton = link.getComponent("sp.Skeleton") as {
+      setAttachment?: (slot: string, name: string) => void;
+      setAnimation?: (track: number, name: string, loop: boolean) => void;
+      getCurrent?: (track: number) => { animation?: { name?: string } } | null;
+    };
+    if (!skeleton || typeof skeleton.setAttachment !== "function") return;
+    for (const name of this.waveLinkHide) skeleton.setAttachment(name, "");
+    for (const name of this.waveLinkKeep) skeleton.setAttachment(name, "arrow");
+    const entry =
+      typeof skeleton.getCurrent === "function" ? skeleton.getCurrent(0) : null;
+    const playing = entry && entry.animation ? entry.animation.name : "";
+    if (playing !== "idle" && typeof skeleton.setAnimation === "function") {
+      skeleton.setAnimation(0, "idle", true);
+    }
   }
   public path: Vec3[] = [];
   item_drag: SoldierItem = null;
@@ -528,9 +784,8 @@ export default class HallScene extends BaseUI {
         ),
       );
 
-      const skAutoMerge = this.GetSkeleton("bt_auto_merge");
       if (Data.user.auto_com_time - Utils.getServerTime() > 0) {
-        if (skAutoMerge) skAutoMerge.setAnimation(0, "on", true);
+        this.playSpineLoop("bt_auto_merge", "on");
         this.SetText(
           "auto_time",
           Utils.getTimeStrByS(
@@ -538,7 +793,7 @@ export default class HallScene extends BaseUI {
           ),
         );
       } else {
-        if (skAutoMerge) skAutoMerge.setAnimation(0, "off", true);
+        this.playSpineLoop("bt_auto_merge", "off");
         this.SetText("auto_time", "自动合成");
       }
 
@@ -554,16 +809,16 @@ export default class HallScene extends BaseUI {
       if (txAngry) txAngry.active = !att_x2_time?.active;
       if (fxBtAngry) fxBtAngry.active = !txAngry?.active;
 
-      const skDoubleCoin = this.GetSkeleton("btn_double_coin");
-      if (skDoubleCoin) {
-        skDoubleCoin.setAnimation(
-          0,
-          Data.user.double_income_time - Utils.getServerTime() > 0
-            ? "on"
-            : "off",
-          true,
-        );
-      }
+      this.playSpineLoop(
+        "btn_double_coin",
+        Data.user.double_income_time - Utils.getServerTime() > 0 ? "on" : "off",
+      );
+      this.playSpineLoop(
+        "pot2",
+        Data.user.drop_plant_time - Utils.getServerTime() > 0
+          ? "active_idle"
+          : "idle",
+      );
 
       const fastGenSprite = this.GetSprite("bt_fast_gen_process_item");
       if (fastGenSprite) {
@@ -578,6 +833,22 @@ export default class HallScene extends BaseUI {
         }
       }
     }, 1);
+    const now = Utils.getServerTime();
+    this.playSpineLoop(
+      "pot2",
+      Data.user.drop_plant_time - now > 0 ? "active_idle" : "idle",
+    );
+    this.playSpineLoop("btn_delete", "idle");
+    this.playSpineLoop("fx_bt_angry", "idle");
+    this.playSpineLoop("guild_1", "tap");
+    this.playSpineLoop(
+      "bt_auto_merge",
+      Data.user.auto_com_time - now > 0 ? "on" : "off",
+    );
+    this.playSpineLoop(
+      "btn_double_coin",
+      Data.user.double_income_time - now > 0 ? "on" : "off",
+    );
 
     const btnDelete = this.GetGameObject("btn_delete");
     if (btnDelete) {

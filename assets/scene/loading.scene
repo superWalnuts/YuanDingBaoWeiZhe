@@ -860,7 +860,7 @@
     "_lpos": {
       "__type__": "cc.Vec3",
       "x": -176.929,
-      "y": 3.233,
+      "y": 0.026,
       "z": 0
     },
     "_lrot": {
@@ -913,7 +913,7 @@
       "__uuid__": "d3b616e7-0952-4e30-9ca6-fc6a40fd9933@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
-    "_type": 0,
+    "_type": 1,
     "_fillType": 0,
     "_sizeMode": 0,
     "_fillCenter": {
@@ -953,7 +953,7 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 0,
+      "width": 106.2,
       "height": 14
     },
     "_anchorPoint": {
@@ -1658,7 +1658,7 @@
     },
     "_mode": 0,
     "_totalLength": 354,
-    "_progress": 0,
+    "_progress": 0.3,
     "_reverse": false,
     "_id": "850UiTXmNEEL1fUgxFTT3G"
   },
