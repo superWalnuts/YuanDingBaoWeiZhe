@@ -12,6 +12,9 @@ import {
   SpriteFrame,
   UITransform,
   Label,
+  view,
+  screen,
+  Camera,
 } from "cc";
 const { ccclass, property } = _decorator;
 
@@ -111,6 +114,7 @@ export default class HallScene extends BaseUI {
     }
   }
   update(dt: number) {
+    this.layoutSideFlowers();
     this.syncItemsToSlots();
     this.SetText("lbl_coin", Utils.formatNumber(Data.user.coin) + "");
     this.SetText("lbl_gem", Utils.formatNumber(Data.user.gem) + "");
@@ -636,7 +640,41 @@ export default class HallScene extends BaseUI {
     uiTransformDrag.convertToNodeSpaceAR(worldPos, localPos);
     itemDrag.setPosition(localPos);
   }
+  private flowerHomeX = new Map<string, number>();
+  // 画布和 view 的可见宽度在预览里会停在 720，相机却按窗口比例把两边画出来。
+  // 正交相机实际半宽就是 orthoHeight * aspect，花的外沿贴这个边。
+  private visibleHalf(): number {
+    const cam = this.GetGameObject("Main Camera")?.getComponent(Camera);
+    const aspect = cam?.camera?.aspect ?? 0;
+    if (cam && aspect > 0.01) return cam.orthoHeight * aspect;
+    const frame = screen.windowSize;
+    if (cam && frame.height > 0) return cam.orthoHeight * (frame.width / frame.height);
+    return Math.max(
+      this.node.getComponent(UITransform)?.contentSize.width ?? 0,
+      view.getVisibleSize().width,
+    ) / 2;
+  }
+  private layoutSideFlowers = () => {
+    const half = this.visibleHalf();
+    if (half <= 0) return;
+    this.pinSideFlower("front_flowers_left", -1, half);
+    this.pinSideFlower("front_flowers_right", 1, half);
+  };
+  private pinSideFlower(name: string, sign: number, half: number) {
+    const node = this.GetGameObject(name);
+    if (!node) return;
+    if (!this.flowerHomeX.has(name)) this.flowerHomeX.set(name, node.position.x);
+    const homeX = this.flowerHomeX.get(name) ?? node.position.x;
+    const width = node.getComponent(UITransform)?.contentSize.width ?? 0;
+    const edgeX = sign * (half - width / 2);
+    const x = sign < 0 ? Math.min(homeX, edgeX) : Math.max(homeX, edgeX);
+    node.setPosition(x, node.position.y, node.position.z);
+  }
+  onDestroy() {
+    super.onDestroy();
+  }
   async start() {
+    this.layoutSideFlowers();
     this.refreshWaveLabels();
     await PoolMgr.Instance().loadPrefabs();
 
