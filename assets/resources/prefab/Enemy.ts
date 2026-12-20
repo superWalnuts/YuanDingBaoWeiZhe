@@ -2,7 +2,8 @@ import { _decorator, Prefab, Node, Vec3, instantiate, Label, UIOpacity, tween, C
 const { ccclass, property } = _decorator;
 
 import BaseUI from '../../script/framwork/BaseUI';
-import { DB_zombie, DB_plant } from '../../script/game/DB';
+import { DB_plant } from '../../script/game/DB';
+import type { EnemySpawn } from '../../script/game/Campaign';
 import Utils from '../../script/utils/Utils';
 import Data from '../../script/manager/Data';
 import AudioMgr from '../../script/utils/AudioMgr';
@@ -21,33 +22,20 @@ export default class Enemy extends BaseUI {
     }
 
     public getBossMoney(): number {
-        if (this.type == 2) {
-            if (Data.user.double_income_time > Utils.getServerTime()) {
-                this.money *= 2;
-            }
-            return (this.maxhp - this.hp) / this.maxhp * this.money;
-        }
-        return 0;
+        if (!this.finalBoss || !this.maxhp) return 0;
+        const multiplier = Data.user.double_income_time > Utils.getServerTime() ? 2 : 1;
+        return (this.maxhp - this.hp) / this.maxhp * this.money * multiplier;
     }
 
-    private type = 0; // 0 普通 1 小boss 2 大boss
+    private finalBoss = false;
 
-    async setID(id: number, boss: boolean) {
-        this.type = boss ? 1 : 0;
-        let info = DB_zombie[id + ""];
-
-        if (id > 100) {
-            id -= 100;
-            this.type = 2;
-        }
-
-        if (id > 52)
-            id = Utils.getRandomInt(1, 52);
-
-        this.sped = info[2] * this.base_speed;
-        this.maxhp = info[1];
+    async setSpawn(spawn: EnemySpawn) {
+        const id = spawn.skin;
+        this.finalBoss = spawn.finalBoss;
+        this.sped = spawn.speed * this.base_speed;
+        this.maxhp = spawn.hp;
         this.hp = this.maxhp;
-        this.money = Math.floor(info[3] * Utils.getRandom(0.8, 1.2));
+        this.money = Math.floor(spawn.money * Utils.getRandom(0.8, 1.2));
 
         // path[0] 是世界坐标，转换为本地坐标
         const hallScene = this.getHallScene();
@@ -62,7 +50,7 @@ export default class Enemy extends BaseUI {
         } else {
             this.node.setPosition(startWorldPos);
         }
-        const scale = this.type == 0 ? 0.8 : 1.1;
+        const scale = spawn.type == 0 ? 0.8 : 1.1;
         this.node.setScale(new Vec3(scale, scale, 1));
         const spNode = this.GetGameObject("sp");
         // 初始从左下方进入，面朝右（scaleX 正值）
@@ -99,7 +87,7 @@ export default class Enemy extends BaseUI {
     }
 
     hit(plantlv: number) {
-        if (this.hp <= 0) return;
+        if (this.hp <= 0 || !this.node.parent) return;
 
         let info = DB_plant[plantlv - 1];
         let skill = String(info[3]).split("|");
@@ -156,8 +144,8 @@ export default class Enemy extends BaseUI {
                 this.money *= 2;
             }
 
-            // 普通敌人掉金币
-            if (this.type != 2 && this.getcoin_pre) {
+            // 关底多首领统一结算；首领关的前四波仍然即时掉落。
+            if (!this.finalBoss && this.getcoin_pre) {
                 let coinNode = instantiate(this.getcoin_pre);
                 coinNode.setParent(this.node.parent);
                 const lbl = coinNode.getChildByName("lbl_add_coin")?.getComponent(Label);
@@ -261,7 +249,7 @@ export default class Enemy extends BaseUI {
             }
         }
 
-        if (this.bfrozen) return;
+        if (this.hp <= 0 || this.bfrozen) return;
         const hallScene = this.getHallScene();
         if (!hallScene || !hallScene.path || !hallScene.path[this.pathindex]) return;
 

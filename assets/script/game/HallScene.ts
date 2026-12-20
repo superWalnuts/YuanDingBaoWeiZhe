@@ -32,7 +32,8 @@ import AdLayer, {
   max_auto_double_income,
 } from "../../resources/prefab/AdLayer";
 import { max_drop_plant } from "../../resources/prefab/AdLayer";
-import { DB_plant, DB_level, MAX_LEVEL, MAX_PLANT } from "./DB";
+import { DB_plant, DB_slot, MAX_LEVEL, MAX_PLANT } from "./DB";
+import { buildWave, waveCount } from "./Campaign";
 import Enemy from "../../resources/prefab/Enemy";
 import VictoryUI from "../../resources/prefab/VictoryUI";
 import LoseUI from "../../resources/prefab/LoseUI";
@@ -54,7 +55,8 @@ export default class HallScene extends BaseUI {
   }
   private _lastdroptime = 0;
   public enemylist: Node[] = [];
-  private wave_info: any = null;
+  private bossMoney = 0;
+  private finalGoal: Label | null = null;
   private getSlotLocalPosition(slotNode: Node): Vec3 {
     const slots = this.GetGameObject("slots");
     if (!slots) return slotNode.position.clone();
@@ -131,7 +133,7 @@ export default class HallScene extends BaseUI {
       25 * (Data.user.drop_plant_time > Utils.getServerTime() ? 0.3 : 1)
     ) {
       // 普通花盆掉落
-      if (this.item_drag && this.item_drag.datacopy) return;
+      if (this.item_drag?.node.active && this.item_drag.datacopy) return;
       let lv = Math.max(1, Data.user.GetMaxLv() - Utils.getRandomInt(6, 9));
       this.tryBuyPlant(lv, 3);
       this._lastdroptime = 0;
@@ -164,72 +166,98 @@ export default class HallScene extends BaseUI {
   }
   private bFail = false;
   removeenemy(node: Node, bFail: boolean) {
+    const index = this.enemylist.indexOf(node);
+    if (index < 0) return;
+    this.enemylist.splice(index, 1);
     if (bFail) this.bFail = true;
-    for (var i = this.enemylist.length - 1; i >= 0; --i) {
-      if (node == this.enemylist[i]) {
-        this.enemylist.splice(i, 1);
-        break;
-      }
-    }
-    if (this.createcomplete && this.enemylist.length == 0) {
-      if (this.bFail) {
-        if (Data.user.wave >= this.wave_info[2]) {
-          Data.user.wave = 1;
-          const enemy = node.getComponent(Enemy);
-          Utils.createUI("prefab/LoseUI").then((uiNode: Node) => {
-            uiNode.getComponent(LoseUI).setInfo(enemy.getBossMoney());
-          });
-        } else {
-          Data.user.wave = 1;
-          this.showImage("texture/defeat");
-        }
+    const user = Data.user;
+    const lastWave = user.wave === waveCount(user.lv);
+    if (lastWave) this.bossMoney += node.getComponent(Enemy).getBossMoney();
+    if (!this.createcomplete || this.enemylist.length) return;
+
+    if (this.bFail) {
+      user.wave = 1;
+      if (lastWave) {
+        this.openResult("prefab/LoseUI", this.bossMoney);
       } else {
-        Data.user.wave++;
-        if (Data.user.wave > this.wave_info[2]) {
-          const enemy = node.getComponent(Enemy);
-          const money = enemy.getBossMoney();
-          tween(this.node)
-            .delay(1.2)
-            .call(() => {
-              Utils.createUI("prefab/VictoryUI").then((uiNode: Node) => {
-                uiNode.getComponent(VictoryUI).setInfo(money);
-              });
-            })
-            .start();
-          Data.user.wave = 1;
-          Data.user.lv++;
-          Data.save(true);
-          let key = Data.user.lv + "_" + Data.user.wave;
-          this.wave_info = DB_level[key];
-        } else {
-          AudioMgr.Instance().playSFX("win_wave");
-          this.playSkAni(
-            "spine/other/shengjichenggong",
-            "effect",
-            this.node,
-            new Vec3(0, 150, 0),
-            2,
-          );
-        }
+        this.showImage("texture/defeat");
+        this.createwave();
       }
-      this.createwave();
+      return;
     }
+    if (lastWave) {
+      if (user.lv === MAX_LEVEL && !this.fullGarden()) {
+        // 战斗中合成腾出了空位，保留击杀结果，补种后直接结算。
+        user.pendingFinalReward = this.bossMoney;
+        Data.save();
+        this.updateFinalGoal();
+        return;
+      }
+      this.completeLevel();
+      return;
+    }
+    user.wave++;
+    AudioMgr.Instance().playSFX("win_wave");
+    this.playSkAni("spine/other/shengjichenggong", "effect", this.node, new Vec3(0, 150, 0), 2);
+    this.createwave();
+  }
+
+  private completeLevel() {
+    const user = Data.user;
+    const money = user.pendingFinalReward || this.bossMoney;
+    user.pendingFinalReward = 0;
+    user.wave = 1;
+    if (user.lv === MAX_LEVEL) user.campaignCleared = true;
+    else user.lv++;
+    Data.save(true);
+    tween(this.node)
+      .delay(1.2)
+      .call(() => this.openResult("prefab/VictoryUI", money))
+      .start();
+  }
+
+  // 胜利/失败弹窗的倒计时结束或点领取之后，才开下一波。
+  private openResult(path: string, coin: number) {
+    Utils.createUI(path)
+      .then((uiNode: Node) => {
+        const ui =
+          uiNode?.getComponent(VictoryUI) || uiNode?.getComponent(LoseUI);
+        if (!ui) {
+          this.createwave();
+          return;
+        }
+        ui.setInfo(coin);
+        ui.setOnClose(() => this.createwave());
+      })
+      .catch(() => this.createwave());
   }
   private createcomplete = false;
   createwave() {
     this.bFail = false;
     this.createcomplete = false;
-
-    let key = Data.user.lv + "_" + Data.user.wave;
-    this.wave_info = DB_level[key];
-
-    // 通关后就一直读最后一关
-    if (!this.wave_info) {
-      let key2 = MAX_LEVEL + "_" + Data.user.wave;
-      this.wave_info = DB_level[key2];
+    this.bossMoney = 0;
+    const user = Data.user;
+    const total = waveCount(user.lv);
+    if (user.campaignCleared) {
+      AudioMgr.Instance().playBGM("BGM1");
+      this.refreshWaveLabels();
+      this.finalGoal.node.once(Node.EventType.TOUCH_END, () => {
+        user.campaignCleared = false;
+        Data.save();
+        this.createwave();
+      });
+      return;
+    }
+    if (user.lv === 11 && user.wave === 1 && !user.slots[8]) {
+      this.GetGameObject("slots")?.children[8]?.getComponent(SlotItem)?.setIndex(9);
+    }
+    // 未解锁的玩家留在第四波赚金币，不清空本关进度，也不切到首领音乐。
+    if (user.lv === MAX_LEVEL && user.wave === total && !this.finalUnlocked()) {
+      user.wave--;
+      MsgHints.show(user.GetMaxLv() < MAX_PLANT ? `先合成${MAX_PLANT}级魔菇` : "先解锁全部土地");
     }
 
-    if (Data.user.wave == this.wave_info[2]) {
+    if (user.wave === total) {
       AudioMgr.Instance().playBGM("bgBoss");
       tween(this.node)
         .delay(0.8)
@@ -237,48 +265,68 @@ export default class HallScene extends BaseUI {
           Utils.createUI("prefab/BossCommingUI");
         })
         .start();
-    } else if (Data.user.wave == 1) {
+    } else if (user.wave === 1) {
       AudioMgr.Instance().playBGM("BGM1");
     }
 
-    // 创建怪物
-    let list: number[] = [];
-    let num = 0;
-
-    for (let i = 0; i < this.wave_info[4]; ++i) list.push(this.wave_info[3]);
-    num = list.length;
-    for (let i = 0; i < this.wave_info[6]; ++i) list.push(this.wave_info[5]);
-
-    for (let i = 0; i < list.length; ++i) {
-      const id = list[i];
-      const idx = i;
-      const isLast = i === list.length - 1;
-      const isBoss = i >= num;
+    const list = buildWave(user.lv, user.wave);
+    list.forEach((spawn, index) => {
       tween(this.node)
-        .delay(2.2 * idx)
+        .delay(spawn.delay)
         .call(() => {
-          let e = instantiate(this.enemy_pre);
+          const e = instantiate(this.enemy_pre);
           const nodeObj = this.GetGameObject("node_obj");
           if (nodeObj) e.setParent(nodeObj);
-          e.getComponent(Enemy).setID(id, isBoss);
+          e.getComponent(Enemy).setSpawn(spawn);
           this.enemylist.push(e);
-          if (isLast) this.createcomplete = true;
+          if (index === list.length - 1) this.createcomplete = true;
         })
         .start();
-    }
+    });
 
     this.refreshWaveLabels();
   }
 
   private refreshWaveLabels() {
-    const level = Math.min(Data.user.lv, MAX_LEVEL);
-    const waveInfo =
-      DB_level[`${level}_${Data.user.wave}`] || DB_level[`${level}_1`];
-    const total = waveInfo ? waveInfo[2] : 1;
-
-    this.SetText("lbl_level", `第${Data.user.lv}关`);
+    const user = Data.user;
+    this.SetText("lbl_level", `第${user.lv}关`);
     this.tuneLevelLabel();
-    this.layoutAllWaves(Math.max(total, 1), Data.user.wave);
+    this.layoutAllWaves(waveCount(user.lv), user.wave);
+    if (user.lv !== MAX_LEVEL) return;
+    this.waveRow.active = !user.campaignCleared;
+    if (!this.finalGoal) {
+      const title = this.GetGameObject("lbl_level");
+      const hint = instantiate(title);
+      hint.name = "final_goal";
+      hint.setParent(title.parent);
+      this.finalGoal = hint.getComponent(Label);
+      this.finalGoal.fontSize = 23;
+      this.finalGoal.lineHeight = 30;
+    }
+    this.finalGoal.node.setPosition(0, user.campaignCleared ? 0 : -46, 0);
+    this.updateFinalGoal();
+  }
+
+  private finalUnlocked() {
+    return Data.user.GetMaxLv() === MAX_PLANT && DB_slot.every((_, i) => Data.user.slots[i] === 1);
+  }
+
+  private plantedCount() {
+    return this.items.filter(item => item.datacopy && item.droptype === 0).length;
+  }
+
+  private fullGarden() {
+    return this.finalUnlocked() && this.plantedCount() === DB_slot.length;
+  }
+
+  private updateFinalGoal() {
+    if (!this.finalGoal) return;
+    if (Data.user.campaignCleared) {
+      this.finalGoal.string = `已通关 · 点击再打第${MAX_LEVEL}关`;
+      return;
+    }
+    const goal = Data.user.pendingFinalReward ? "种满即可通关" : `魔菇 ${Data.user.GetMaxLv()}/${MAX_PLANT}级`;
+    this.finalGoal.string = `${goal} · 已种 ${this.plantedCount()}/${DB_slot.length}`;
   }
   private waveSmalls: Node[] = [];
   private waveLinks: Node[] = [];
@@ -726,6 +774,10 @@ export default class HallScene extends BaseUI {
 
     // 定时自动合成和掉落检查
     this.schedule(() => {
+      if (this.finalGoal && !Data.user.campaignCleared) {
+        this.updateFinalGoal();
+        if (Data.user.pendingFinalReward && this.fullGarden()) this.completeLevel();
+      }
       this.tryAutocom();
       if (this.item_drag && this.item_drag.node.active) return;
       if (Data.user.DropGiftPts.length > 0) {
@@ -768,9 +820,8 @@ export default class HallScene extends BaseUI {
       }
     }
 
-    this.scheduleOnce(() => {
-      this.createwave();
-    }, 3);
+    if (Data.user.campaignCleared) this.createwave();
+    else if (!Data.user.pendingFinalReward) this.scheduleOnce(() => this.createwave(), 3);
 
     // 更新各种时间（每秒刷新）
     this.schedule(() => {
@@ -1018,6 +1069,9 @@ export default class HallScene extends BaseUI {
   bChoosed: boolean = false;
   touchPos: Vec2 = Vec2.ZERO;
   tryAutocom() {
+    // 终战留给玩家手动调整，避免自动合成不断消耗刚补上的植物。
+    if (Data.user.campaignCleared ||
+        (Data.user.lv === MAX_LEVEL && Data.user.wave === waveCount(MAX_LEVEL))) return;
     if (this.bPauseAutoCom || this.bInAutoCom) return;
     if (Utils.getServerTime() < Data.user.auto_com_time && !this.bInAutoCom) {
       this.initComposeItems();
@@ -1223,12 +1277,10 @@ export default class HallScene extends BaseUI {
     let b = Data.user.ComposePlant(item.index, this.item_drag.datacopy.index);
     const guild1 = this.GetGameObject("guild_1");
     if (guild1) guild1.active = false;
-    if (Data.user.guideIndex == 1) {
-      Data.user.guideIndex++;
-      Data.save();
-    }
     if (!b) return;
-
+    if (Data.user.guideIndex == 1) Data.user.guideIndex++;
+    Data.save();
+    this.updateBuyButton();
     let nextGun = Data.user.getPlantInfo(item.index);
     item.droptype = 0; // 合成后可以直接操作
     item.setItemData(nextGun);

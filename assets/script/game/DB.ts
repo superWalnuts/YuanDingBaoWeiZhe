@@ -1,9 +1,10 @@
 
 // ["level", "wave", "waveCount", "zombieID1", "zombieCount1", "zombieID2", "zombieCount2"]
 
-export let MAX_LEVEL = 10;//最大关卡
+export const MAX_LEVEL = 30;
 export let MAX_PLANT = 20;//最大植物数量
 
+// 前十关的原始配置。后续关卡的编队和数值见 Campaign.ts。
 export let DB_level = {
 	"1_1": [1, 1, 3, 1, 5, 2, 1],
 	"1_2": [1, 2, 3, 1, 7, 2, 1],

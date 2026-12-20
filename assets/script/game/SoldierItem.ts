@@ -164,7 +164,7 @@ export default class SoldierItem extends BaseUI {
         let mindis = 400;
         for (var i = 0; i < enemylist.length; ++i) {
             if (enemylist[i].position.x < -view.getVisibleSize().width / 2) continue;
-            let dis = enemylist[i].position.subtract(this.node.position).length();
+            let dis = Vec3.distance(enemylist[i].position, this.node.position);
             if (dis < mindis) {
                 target = enemylist[i];
                 mindis = dis;

@@ -8,6 +8,11 @@ import AudioMgr from '../../script/utils/AudioMgr';
 
 @ccclass('LoseUI')
 export default class LoseUI extends BaseUI {
+    private coin = 0;
+    private left = 5;
+    private finished = false;
+    private onClose: (() => void) | null = null;
+
     start() {
         const lblCoin = this.GetGameObject("lbl_coin");
         if (lblCoin) {
@@ -18,40 +23,58 @@ export default class LoseUI extends BaseUI {
             }
         }
 
+        AudioMgr.Instance().playSFX("fail");
+        this.keepTimerVisible();
         const btnGet = this.GetGameObject("btn_get");
         if (btnGet) btnGet.active = false;
-
-        AudioMgr.Instance().playSFX("fail");
-
-        let t = 5;
-        const tick = () => {
-            if (btnGet) btnGet.active = t <= 4;
-            this.SetText("lbl_time", Utils.getTimeStrByS(t));
-            if (t < 0) {
-                this.closeUI();
-                return;
-            }
-            t--;
-            this.scheduleOnce(tick, 1);
-        };
-        tick();
+        this.tick();
+        this.schedule(this.tick, 1);
     }
 
-    private coin = 0;
+    setOnClose(fn: () => void) {
+        this.onClose = fn;
+    }
 
     setInfo(coin: number) {
         this.coin = coin;
         this.SetText("lbl_coin", Utils.formatNumber(coin));
     }
 
+    private keepTimerVisible() {
+        const timeNode = this.GetGameObject("lbl_time");
+        const btnGet = this.GetGameObject("btn_get");
+        if (!timeNode || !btnGet || timeNode.parent !== btnGet) return;
+        const world = timeNode.worldPosition.clone();
+        timeNode.setParent(this.node);
+        timeNode.setWorldPosition(world);
+    }
+
+    private tick = () => {
+        if (this.left <= 0) {
+            this.closeUI();
+            return;
+        }
+        this.SetText("lbl_time", Utils.getTimeStrByS(this.left));
+        const btnGet = this.GetGameObject("btn_get");
+        if (btnGet) btnGet.active = this.left <= 4;
+        this.left--;
+    };
+
     closeUI() {
+        if (this.finished) return;
+        this.finished = true;
+        this.unschedule(this.tick);
         const coin = this.coin;
         AudioMgr.Instance().playSFX("coin");
         Utils.flyAnim(0, this.node, "icon_coin", Utils.getRandomInt(5, 10), 100, (b: boolean) => {
             if (b) {
                 Data.user.coin += coin;
+                Data.save();
             }
         });
+        const done = this.onClose;
+        this.onClose = null;
+        done?.();
         this.shutAnim();
     }
 

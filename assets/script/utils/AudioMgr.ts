@@ -55,23 +55,51 @@ export default class AudioMgr extends Singleton {
     }
 
     private bgm_url: string = "BGM1";
+    private playingBgm = "";
+    private bgmToken = 0;
+
+    private ensureBgmSource(): AudioSource {
+        const node = this.getAudioNode();
+        if (!this.bgmAudioSource || !isValid(this.bgmAudioSource, true)) {
+            this.bgmAudioSource = node.getComponent(AudioSource) || node.addComponent(AudioSource);
+            this.bgmAudioSource.playOnAwake = false;
+        }
+        return this.bgmAudioSource;
+    }
+
+    // 换 clip 时引擎会丢掉旧播放器，但不会停掉已经在响的声音。先 stop 再换。
+    private stopBgm() {
+        const source = this.bgmAudioSource;
+        if (!source || !isValid(source, true)) return;
+        source.volume = 0;
+        source.stop();
+        this.playingBgm = "";
+    }
 
     async playBGM(url: string) {
         this.bgm_url = url;
+        const token = ++this.bgmToken;
+        if (this.bgmVolume <= 0) {
+            this.stopBgm();
+            return;
+        }
+        if (this.playingBgm === url && this.bgmAudioSource && this.bgmAudioSource.playing) {
+            return;
+        }
+
         const clip = await this.getUrl(url).catch(() => null);
-        if (!clip) return;
-
-        const node = this.getAudioNode();
-        if (!this.bgmAudioSource) {
-            this.bgmAudioSource = node.getComponent(AudioSource) || node.addComponent(AudioSource);
+        if (token !== this.bgmToken || this.bgmVolume <= 0 || !clip) {
+            if (this.bgmVolume <= 0) this.stopBgm();
+            return;
         }
 
-        if (this.bgmVolume > 0) {
-            this.bgmAudioSource.clip = clip;
-            this.bgmAudioSource.loop = true;
-            this.bgmAudioSource.volume = this.bgmVolume;
-            this.bgmAudioSource.play();
-        }
+        const source = this.ensureBgmSource();
+        source.stop();
+        source.loop = true;
+        source.volume = this.bgmVolume;
+        if (source.clip !== clip) source.clip = clip;
+        source.play();
+        this.playingBgm = url;
     }
 
     stopSFX() {
@@ -105,14 +133,15 @@ export default class AudioMgr extends Singleton {
         if (this.sfxVolume > 0) {
             const node = this.getAudioNode();
             if (!this.sfxAudioSource || !isValid(this.sfxAudioSource, true) || !isValid(this.sfxAudioSource.node, true)) {
-                // Use a second AudioSource for SFX, or reuse bgm node
                 const sfxNode = new Node("SFXNode");
                 sfxNode.setParent(node);
                 this.sfxAudioSource = sfxNode.addComponent(AudioSource);
+                this.sfxAudioSource.playOnAwake = false;
             }
-            this.sfxAudioSource.clip = clip;
+            this.sfxAudioSource.stop();
             this.sfxAudioSource.loop = false;
             this.sfxAudioSource.volume = this.sfxVolume;
+            if (this.sfxAudioSource.clip !== clip) this.sfxAudioSource.clip = clip;
             this.sfxAudioSource.play();
         }
     }
@@ -133,18 +162,17 @@ export default class AudioMgr extends Singleton {
         if (this.bgmVolume != v || force) {
             sys.localStorage.setItem("bgmVolume", String(v));
             this.bgmVolume = v;
-            if (this.bgmAudioSource) {
+        }
+        if (v > 0) {
+            if (this.bgmAudioSource && isValid(this.bgmAudioSource, true)) {
                 this.bgmAudioSource.volume = v;
             }
-        }
-        if (this.bgmAudioSource) {
-            if (v > 0) {
-                this.bgmAudioSource.play();
-            } else {
-                this.bgmAudioSource.pause();
+            if (!this.bgmAudioSource || !this.bgmAudioSource.playing) {
+                this.playBGM(this.bgm_url);
             }
         } else {
-            this.playBGM(this.bgm_url);
+            this.bgmToken++;
+            this.stopBgm();
         }
     }
 
@@ -152,9 +180,9 @@ export default class AudioMgr extends Singleton {
         if (this.sfxVolume != v || force) {
             sys.localStorage.setItem("sfxVolume", String(v));
             this.sfxVolume = v;
-            if (this.sfxAudioSource) {
-                this.sfxAudioSource.volume = v;
-            }
         }
+        if (!this.sfxAudioSource || !isValid(this.sfxAudioSource, true)) return;
+        this.sfxAudioSource.volume = v;
+        if (v <= 0) this.sfxAudioSource.stop();
     }
 }

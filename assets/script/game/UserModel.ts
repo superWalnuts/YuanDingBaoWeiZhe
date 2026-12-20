@@ -4,7 +4,8 @@ const { ccclass } = _decorator;
 import GameEvent from "../event/GameEvent";
 import Utils from '../utils/Utils';
 import GameConst from './GameConst';
-import { DB_plant, DB_shopSort, MAX_PLANT } from './DB';
+import { DB_plant, DB_shopSort, MAX_LEVEL, MAX_PLANT } from './DB';
+import { waveCount } from './Campaign';
 import AudioMgr from '../utils/AudioMgr';
 
 const savepars: string[] = [];
@@ -32,6 +33,8 @@ export default class UserModel {
     @save public slots = [1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0];
     @save public lv = 1;
     @save public wave = 1;
+    @save public campaignCleared = false;
+    @save public pendingFinalReward = 0; // 终战已胜、等待补种时保留首领奖励
 
     T(): number {
         let lv = this.GetMaxLv();
@@ -179,7 +182,7 @@ export default class UserModel {
         this.todayComTimes++;
 
         let tmplv2 = this.GetMaxLv();
-        if (tmplv2 > tmplv && tmplv2 < MAX_PLANT) {
+        if (tmplv2 > tmplv && tmplv2 <= MAX_PLANT) {
             console.log("新植物");
             Utils.createUI("prefab/NewPlantUI");
             GameEvent.Instance().dispatch(GameConst.NEW_PLANT, tmplv2);
@@ -236,5 +239,12 @@ export default class UserModel {
                 }
             }
         }
+        // 旧版第 11 关以后实际都在重复第 10 关，不跳过新关卡。
+        if (data.campaignCleared == null && this.lv > 10) {
+            this.lv = 11;
+            this.wave = 1;
+        }
+        this.lv = Math.min(MAX_LEVEL, Math.max(1, this.lv));
+        if (this.wave < 1 || this.wave > waveCount(this.lv)) this.wave = 1;
     }
 }

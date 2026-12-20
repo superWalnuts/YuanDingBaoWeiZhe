@@ -21,6 +21,12 @@ export default class SlotItem extends BaseUI {
     return curopen;
   }
 
+  // 后段要求种满全场，不能让花完钻石的玩家卡在第九格。
+  private getCost(index: number) {
+    if (index === 8 && Data.user.lv > 10) return { type: 0, price: 100000 };
+    return DB_slot[index];
+  }
+
   // 点击未解锁的地块执行逻辑
   onBtnClicked(event, customEventData) {
     let curopen = SlotItem.getCurOpen();
@@ -30,14 +36,14 @@ export default class SlotItem extends BaseUI {
       return;
     }
 
-    let type = DB_slot[curopen].type;
+    const { type, price } = this.getCost(curopen);
     if (type == 0) {
-      if (Data.user.coin < DB_slot[curopen].price) {
+      if (Data.user.coin < price) {
         MsgHints.show("金币不足");
         return;
       }
     } else {
-      if (Data.user.gem < DB_slot[curopen].price) {
+      if (Data.user.gem < price) {
         MsgHints.show("钻石不足");
         return;
       }
@@ -45,9 +51,9 @@ export default class SlotItem extends BaseUI {
 
     Data.user.slots[curopen] = 1;
     if (type == 0) {
-      Data.user.coin -= DB_slot[curopen].price;
+      Data.user.coin -= price;
     } else {
-      Data.user.gem -= DB_slot[curopen].price;
+      Data.user.gem -= price;
     }
     console.log("解锁土地", curopen);
     Data.save();
@@ -68,9 +74,10 @@ export default class SlotItem extends BaseUI {
     this.GetGameObject("lock").active = info == 0;
     this.GetGameObject("lbl_index").active = info == 0;
     this.GetGameObject("node_cost").active = info == 0;
-    this.GetGameObject("2btcoin").active = DB_slot[i - 1].type == 0;
-    this.GetGameObject("2btdiamond").active = DB_slot[i - 1].type == 1;
-    this.SetText("lbl_open_cost", Utils.formatNumber(DB_slot[i - 1].price));
+    const { type, price } = this.getCost(i - 1);
+    this.GetGameObject("2btcoin").active = type == 0;
+    this.GetGameObject("2btdiamond").active = type == 1;
+    this.SetText("lbl_open_cost", Utils.formatNumber(price));
   }
 }
 
