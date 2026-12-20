@@ -621,12 +621,15 @@
     "_verticalAlign": 1,
     "_actualFontSize": 50,
     "_fontSize": 50,
-    "_fontFamily": "Arial",
+    "_fontFamily": "有愛圓體 CN Wc Md",
     "_lineHeight": 40,
     "_overflow": 0,
     "_enableWrapText": true,
-    "_font": null,
-    "_isSystemFontUsed": true,
+    "_font": {
+      "__uuid__": "a91f3c70-5e24-4d8b-b6a1-8c0d47e2f915",
+      "__expectedType__": "cc.TTFFont"
+    },
+    "_isSystemFontUsed": false,
     "_spacingX": 0,
     "_isItalic": false,
     "_isBold": false,
@@ -967,12 +970,15 @@
     "_verticalAlign": 1,
     "_actualFontSize": 39,
     "_fontSize": 39,
-    "_fontFamily": "Arial",
+    "_fontFamily": "有愛圓體 CN Wc Md",
     "_lineHeight": 46,
     "_overflow": 0,
     "_enableWrapText": true,
-    "_font": null,
-    "_isSystemFontUsed": true,
+    "_font": {
+      "__uuid__": "a91f3c70-5e24-4d8b-b6a1-8c0d47e2f915",
+      "__expectedType__": "cc.TTFFont"
+    },
+    "_isSystemFontUsed": false,
     "_spacingX": 0,
     "_isItalic": false,
     "_isBold": true,
@@ -1266,7 +1272,7 @@
     "_lpos": {
       "__type__": "cc.Vec3",
       "x": -24.15,
-      "y": -0.014000000000000234,
+      "y": -3.0,
       "z": 0
     },
     "_lrot": {
@@ -1322,13 +1328,13 @@
     "_verticalAlign": 1,
     "_actualFontSize": 30,
     "_fontSize": 30,
-    "_fontFamily": "Arial",
+    "_fontFamily": "有愛圓體 CN Wc Md",
     "_lineHeight": 35,
     "_overflow": 0,
     "_enableWrapText": true,
     "_font": {
-      "__uuid__": "78e6d26a-d021-47fc-a7c0-14fee21869e1",
-      "__expectedType__": "cc.BitmapFont"
+      "__uuid__": "a91f3c70-5e24-4d8b-b6a1-8c0d47e2f915",
+      "__expectedType__": "cc.TTFFont"
     },
     "_isSystemFontUsed": false,
     "_spacingX": -3,
@@ -1453,7 +1459,7 @@
     "_lpos": {
       "__type__": "cc.Vec3",
       "x": 44.983,
-      "y": -0.461,
+      "y": -3.0,
       "z": 0
     },
     "_lrot": {
@@ -1841,7 +1847,7 @@
     "_lpos": {
       "__type__": "cc.Vec3",
       "x": -21.621,
-      "y": 0.673,
+      "y": 3.5,
       "z": 0
     },
     "_lrot": {
@@ -1897,13 +1903,13 @@
     "_verticalAlign": 1,
     "_actualFontSize": 40,
     "_fontSize": 40,
-    "_fontFamily": "Arial",
+    "_fontFamily": "FRIZON",
     "_lineHeight": 35,
     "_overflow": 0,
     "_enableWrapText": true,
     "_font": {
-      "__uuid__": "78e6d26a-d021-47fc-a7c0-14fee21869e1",
-      "__expectedType__": "cc.BitmapFont"
+      "__uuid__": "c4a8e1d2-7b36-4f90-9c15-2e6d8a0b47f3",
+      "__expectedType__": "cc.TTFFont"
     },
     "_isSystemFontUsed": false,
     "_spacingX": -3,
@@ -2028,7 +2034,7 @@
     "_lpos": {
       "__type__": "cc.Vec3",
       "x": 33.332,
-      "y": 2.5039999999999996,
+      "y": 3.5,
       "z": 0
     },
     "_lrot": {

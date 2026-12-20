@@ -1128,8 +1128,6 @@
       "__id__": 0
     },
     "fileId": "5428TzjUhGdbytNSrW/YkB",
-    "instance": null,
-    "targetOverrides": null,
     "nestedPrefabInstanceRoots": null
   },
   {
@@ -1800,12 +1798,15 @@
     "_verticalAlign": 1,
     "_actualFontSize": 39,
     "_fontSize": 39,
-    "_fontFamily": "Arial",
+    "_fontFamily": "有愛圓體 CN Wc Md",
     "_lineHeight": 46,
     "_overflow": 0,
     "_enableWrapText": true,
-    "_font": null,
-    "_isSystemFontUsed": true,
+    "_font": {
+      "__uuid__": "a91f3c70-5e24-4d8b-b6a1-8c0d47e2f915",
+      "__expectedType__": "cc.TTFFont"
+    },
+    "_isSystemFontUsed": false,
     "_spacingX": 0,
     "_isItalic": false,
     "_isBold": true,
@@ -1874,8 +1875,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 205.72,
-      "height": 46
+      "width": 160,
+      "height": 61.96
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -1932,7 +1933,7 @@
     "_lpos": {
       "__type__": "cc.Vec3",
       "x": 0,
-      "y": 0,
+      "y": 1.742,
       "z": 0
     },
     "_lrot": {
@@ -2110,13 +2111,13 @@
     "_verticalAlign": 1,
     "_actualFontSize": 25,
     "_fontSize": 25,
-    "_fontFamily": "Arial",
+    "_fontFamily": "有愛圓體 CN Wc Md",
     "_lineHeight": 25,
     "_overflow": 0,
     "_enableWrapText": true,
     "_font": {
-      "__uuid__": "78e6d26a-d021-47fc-a7c0-14fee21869e1",
-      "__expectedType__": "cc.BitmapFont"
+      "__uuid__": "a91f3c70-5e24-4d8b-b6a1-8c0d47e2f915",
+      "__expectedType__": "cc.TTFFont"
     },
     "_isSystemFontUsed": false,
     "_spacingX": 0,
@@ -2187,8 +2188,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 55.56,
-      "height": 25
+      "width": 50,
+      "height": 31.5
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -2297,13 +2298,13 @@
     "_verticalAlign": 1,
     "_actualFontSize": 25,
     "_fontSize": 25,
-    "_fontFamily": "Arial",
+    "_fontFamily": "有愛圓體 CN Wc Md",
     "_lineHeight": 25,
     "_overflow": 0,
     "_enableWrapText": true,
     "_font": {
-      "__uuid__": "78e6d26a-d021-47fc-a7c0-14fee21869e1",
-      "__expectedType__": "cc.BitmapFont"
+      "__uuid__": "a91f3c70-5e24-4d8b-b6a1-8c0d47e2f915",
+      "__expectedType__": "cc.TTFFont"
     },
     "_isSystemFontUsed": false,
     "_spacingX": 0,
@@ -2374,8 +2375,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 56.25,
-      "height": 25
+      "width": 50,
+      "height": 31.5
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -3360,7 +3361,7 @@
     "_top": 383.5,
     "_bottom": 950.5,
     "_horizontalCenter": 0,
-    "_verticalCenter": 0,
+    "_verticalCenter": 1.742,
     "_isAbsLeft": true,
     "_isAbsRight": true,
     "_isAbsTop": true,

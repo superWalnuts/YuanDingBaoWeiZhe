@@ -525,13 +525,13 @@
     "_verticalAlign": 1,
     "_actualFontSize": 20,
     "_fontSize": 20,
-    "_fontFamily": "Arial",
+    "_fontFamily": "FRIZON",
     "_lineHeight": 25,
     "_overflow": 0,
     "_enableWrapText": true,
     "_font": {
-      "__uuid__": "78e6d26a-d021-47fc-a7c0-14fee21869e1",
-      "__expectedType__": "cc.BitmapFont"
+      "__uuid__": "c4a8e1d2-7b36-4f90-9c15-2e6d8a0b47f3",
+      "__expectedType__": "cc.TTFFont"
     },
     "_isSystemFontUsed": false,
     "_spacingX": -2,

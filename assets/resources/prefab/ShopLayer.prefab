@@ -436,13 +436,13 @@
     "_verticalAlign": 1,
     "_actualFontSize": 30,
     "_fontSize": 30,
-    "_fontFamily": "Arial",
+    "_fontFamily": "有愛圓體 CN Wc Md",
     "_lineHeight": 30,
     "_overflow": 0,
     "_enableWrapText": true,
     "_font": {
-      "__uuid__": "78e6d26a-d021-47fc-a7c0-14fee21869e1",
-      "__expectedType__": "cc.BitmapFont"
+      "__uuid__": "a91f3c70-5e24-4d8b-b6a1-8c0d47e2f915",
+      "__expectedType__": "cc.TTFFont"
     },
     "_isSystemFontUsed": false,
     "_spacingX": 0,
@@ -907,12 +907,15 @@
     "_verticalAlign": 1,
     "_actualFontSize": 39,
     "_fontSize": 39,
-    "_fontFamily": "Arial",
+    "_fontFamily": "有愛圓體 CN Wc Md",
     "_lineHeight": 46,
     "_overflow": 0,
     "_enableWrapText": true,
-    "_font": null,
-    "_isSystemFontUsed": true,
+    "_font": {
+      "__uuid__": "a91f3c70-5e24-4d8b-b6a1-8c0d47e2f915",
+      "__expectedType__": "cc.TTFFont"
+    },
+    "_isSystemFontUsed": false,
     "_spacingX": 0,
     "_isItalic": false,
     "_isBold": true,

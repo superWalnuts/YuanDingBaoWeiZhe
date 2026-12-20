@@ -362,7 +362,7 @@
     },
     "_type": 0,
     "_fillType": 0,
-    "_sizeMode": 2,
+    "_sizeMode": 0,
     "_fillCenter": {
       "__type__": "cc.Vec2",
       "x": 0,
@@ -1375,12 +1375,15 @@
     "_verticalAlign": 1,
     "_actualFontSize": 18,
     "_fontSize": 18,
-    "_fontFamily": "Arial",
+    "_fontFamily": "有愛圓體 CN Wc Md",
     "_lineHeight": 20,
     "_overflow": 0,
     "_enableWrapText": true,
-    "_font": null,
-    "_isSystemFontUsed": true,
+    "_font": {
+      "__uuid__": "a91f3c70-5e24-4d8b-b6a1-8c0d47e2f915",
+      "__expectedType__": "cc.TTFFont"
+    },
+    "_isSystemFontUsed": false,
     "_spacingX": 0,
     "_isItalic": false,
     "_isBold": false,
@@ -1449,7 +1452,7 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 12.0107421875,
+      "width": 9.14599609375,
       "height": 27.2
     },
     "_anchorPoint": {
@@ -1544,7 +1547,7 @@
     "_prefab": null,
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": -31.9,
+      "x": -34.547979736328124,
       "y": -17.399,
       "z": 0
     },
@@ -1672,7 +1675,7 @@
     "_prefab": null,
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": -18.4,
+      "x": -21.047979736328124,
       "y": -16.465,
       "z": 0
     },
@@ -1855,13 +1858,13 @@
     "_verticalAlign": 1,
     "_actualFontSize": 18,
     "_fontSize": 18,
-    "_fontFamily": "Arial",
+    "_fontFamily": "FRIZON",
     "_lineHeight": 28,
     "_overflow": 0,
     "_enableWrapText": true,
     "_font": {
-      "__uuid__": "78e6d26a-d021-47fc-a7c0-14fee21869e1",
-      "__expectedType__": "cc.BitmapFont"
+      "__uuid__": "c4a8e1d2-7b36-4f90-9c15-2e6d8a0b47f3",
+      "__expectedType__": "cc.TTFFont"
     },
     "_isSystemFontUsed": false,
     "_spacingX": -3,
@@ -1920,8 +1923,8 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 50,
-      "height": 28
+      "width": 55.29595947265625,
+      "height": 35.28
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -1987,7 +1990,7 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 77,
+      "width": 82.29595947265625,
       "height": 81
     },
     "_anchorPoint": {
@@ -2799,12 +2802,15 @@
     "_verticalAlign": 1,
     "_actualFontSize": 18,
     "_fontSize": 18,
-    "_fontFamily": "Arial",
+    "_fontFamily": "有愛圓體 CN Wc Md",
     "_lineHeight": 20,
     "_overflow": 0,
     "_enableWrapText": true,
-    "_font": null,
-    "_isSystemFontUsed": true,
+    "_font": {
+      "__uuid__": "a91f3c70-5e24-4d8b-b6a1-8c0d47e2f915",
+      "__expectedType__": "cc.TTFFont"
+    },
+    "_isSystemFontUsed": false,
     "_spacingX": 0,
     "_isItalic": false,
     "_isBold": false,
@@ -2873,7 +2879,7 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 12.0107421875,
+      "width": 9.14599609375,
       "height": 27.2
     },
     "_anchorPoint": {
@@ -2968,7 +2974,7 @@
     "_prefab": null,
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": -31.9,
+      "x": -34.547979736328124,
       "y": -17.399,
       "z": 0
     },
@@ -3096,7 +3102,7 @@
     "_prefab": null,
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": -18.4,
+      "x": -21.047979736328124,
       "y": -16.465,
       "z": 0
     },
@@ -3279,13 +3285,13 @@
     "_verticalAlign": 1,
     "_actualFontSize": 18,
     "_fontSize": 18,
-    "_fontFamily": "Arial",
+    "_fontFamily": "FRIZON",
     "_lineHeight": 28,
     "_overflow": 0,
     "_enableWrapText": true,
     "_font": {
-      "__uuid__": "78e6d26a-d021-47fc-a7c0-14fee21869e1",
-      "__expectedType__": "cc.BitmapFont"
+      "__uuid__": "c4a8e1d2-7b36-4f90-9c15-2e6d8a0b47f3",
+      "__expectedType__": "cc.TTFFont"
     },
     "_isSystemFontUsed": false,
     "_spacingX": -3,
@@ -3344,8 +3350,8 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 50,
-      "height": 28
+      "width": 55.29595947265625,
+      "height": 35.28
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -3411,7 +3417,7 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 77,
+      "width": 82.29595947265625,
       "height": 81
     },
     "_anchorPoint": {
@@ -4223,12 +4229,15 @@
     "_verticalAlign": 1,
     "_actualFontSize": 18,
     "_fontSize": 18,
-    "_fontFamily": "Arial",
+    "_fontFamily": "有愛圓體 CN Wc Md",
     "_lineHeight": 20,
     "_overflow": 0,
     "_enableWrapText": true,
-    "_font": null,
-    "_isSystemFontUsed": true,
+    "_font": {
+      "__uuid__": "a91f3c70-5e24-4d8b-b6a1-8c0d47e2f915",
+      "__expectedType__": "cc.TTFFont"
+    },
+    "_isSystemFontUsed": false,
     "_spacingX": 0,
     "_isItalic": false,
     "_isBold": false,
@@ -4297,7 +4306,7 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 12.0107421875,
+      "width": 9.14599609375,
       "height": 27.2
     },
     "_anchorPoint": {
@@ -4392,7 +4401,7 @@
     "_prefab": null,
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": -31.9,
+      "x": -34.547979736328124,
       "y": -17.399,
       "z": 0
     },
@@ -4520,7 +4529,7 @@
     "_prefab": null,
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": -18.4,
+      "x": -21.047979736328124,
       "y": -16.465,
       "z": 0
     },
@@ -4703,13 +4712,13 @@
     "_verticalAlign": 1,
     "_actualFontSize": 18,
     "_fontSize": 18,
-    "_fontFamily": "Arial",
+    "_fontFamily": "FRIZON",
     "_lineHeight": 28,
     "_overflow": 0,
     "_enableWrapText": true,
     "_font": {
-      "__uuid__": "78e6d26a-d021-47fc-a7c0-14fee21869e1",
-      "__expectedType__": "cc.BitmapFont"
+      "__uuid__": "c4a8e1d2-7b36-4f90-9c15-2e6d8a0b47f3",
+      "__expectedType__": "cc.TTFFont"
     },
     "_isSystemFontUsed": false,
     "_spacingX": -3,
@@ -4768,8 +4777,8 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 50,
-      "height": 28
+      "width": 55.29595947265625,
+      "height": 35.28
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -4835,7 +4844,7 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 77,
+      "width": 82.29595947265625,
       "height": 81
     },
     "_anchorPoint": {
@@ -5647,12 +5656,15 @@
     "_verticalAlign": 1,
     "_actualFontSize": 18,
     "_fontSize": 18,
-    "_fontFamily": "Arial",
+    "_fontFamily": "有愛圓體 CN Wc Md",
     "_lineHeight": 20,
     "_overflow": 0,
     "_enableWrapText": true,
-    "_font": null,
-    "_isSystemFontUsed": true,
+    "_font": {
+      "__uuid__": "a91f3c70-5e24-4d8b-b6a1-8c0d47e2f915",
+      "__expectedType__": "cc.TTFFont"
+    },
+    "_isSystemFontUsed": false,
     "_spacingX": 0,
     "_isItalic": false,
     "_isBold": false,
@@ -5721,7 +5733,7 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 12.0107421875,
+      "width": 9.14599609375,
       "height": 27.2
     },
     "_anchorPoint": {
@@ -5816,7 +5828,7 @@
     "_prefab": null,
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": -31.9,
+      "x": -34.547979736328124,
       "y": -17.399,
       "z": 0
     },
@@ -5944,7 +5956,7 @@
     "_prefab": null,
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": -18.4,
+      "x": -21.047979736328124,
       "y": -16.465,
       "z": 0
     },
@@ -6127,13 +6139,13 @@
     "_verticalAlign": 1,
     "_actualFontSize": 18,
     "_fontSize": 18,
-    "_fontFamily": "Arial",
+    "_fontFamily": "FRIZON",
     "_lineHeight": 28,
     "_overflow": 0,
     "_enableWrapText": true,
     "_font": {
-      "__uuid__": "78e6d26a-d021-47fc-a7c0-14fee21869e1",
-      "__expectedType__": "cc.BitmapFont"
+      "__uuid__": "c4a8e1d2-7b36-4f90-9c15-2e6d8a0b47f3",
+      "__expectedType__": "cc.TTFFont"
     },
     "_isSystemFontUsed": false,
     "_spacingX": -3,
@@ -6192,8 +6204,8 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 50,
-      "height": 28
+      "width": 55.29595947265625,
+      "height": 35.28
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -6259,7 +6271,7 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 77,
+      "width": 82.29595947265625,
       "height": 81
     },
     "_anchorPoint": {
@@ -7071,12 +7083,15 @@
     "_verticalAlign": 1,
     "_actualFontSize": 18,
     "_fontSize": 18,
-    "_fontFamily": "Arial",
+    "_fontFamily": "有愛圓體 CN Wc Md",
     "_lineHeight": 20,
     "_overflow": 0,
     "_enableWrapText": true,
-    "_font": null,
-    "_isSystemFontUsed": true,
+    "_font": {
+      "__uuid__": "a91f3c70-5e24-4d8b-b6a1-8c0d47e2f915",
+      "__expectedType__": "cc.TTFFont"
+    },
+    "_isSystemFontUsed": false,
     "_spacingX": 0,
     "_isItalic": false,
     "_isBold": false,
@@ -7145,7 +7160,7 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 12.0107421875,
+      "width": 9.14599609375,
       "height": 27.2
     },
     "_anchorPoint": {
@@ -7240,7 +7255,7 @@
     "_prefab": null,
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": -31.9,
+      "x": -34.547979736328124,
       "y": -17.399,
       "z": 0
     },
@@ -7368,7 +7383,7 @@
     "_prefab": null,
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": -18.4,
+      "x": -21.047979736328124,
       "y": -16.465,
       "z": 0
     },
@@ -7551,13 +7566,13 @@
     "_verticalAlign": 1,
     "_actualFontSize": 18,
     "_fontSize": 18,
-    "_fontFamily": "Arial",
+    "_fontFamily": "FRIZON",
     "_lineHeight": 28,
     "_overflow": 0,
     "_enableWrapText": true,
     "_font": {
-      "__uuid__": "78e6d26a-d021-47fc-a7c0-14fee21869e1",
-      "__expectedType__": "cc.BitmapFont"
+      "__uuid__": "c4a8e1d2-7b36-4f90-9c15-2e6d8a0b47f3",
+      "__expectedType__": "cc.TTFFont"
     },
     "_isSystemFontUsed": false,
     "_spacingX": -3,
@@ -7616,8 +7631,8 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 50,
-      "height": 28
+      "width": 55.29595947265625,
+      "height": 35.28
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -7683,7 +7698,7 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 77,
+      "width": 82.29595947265625,
       "height": 81
     },
     "_anchorPoint": {
@@ -8495,12 +8510,15 @@
     "_verticalAlign": 1,
     "_actualFontSize": 18,
     "_fontSize": 18,
-    "_fontFamily": "Arial",
+    "_fontFamily": "有愛圓體 CN Wc Md",
     "_lineHeight": 20,
     "_overflow": 0,
     "_enableWrapText": true,
-    "_font": null,
-    "_isSystemFontUsed": true,
+    "_font": {
+      "__uuid__": "a91f3c70-5e24-4d8b-b6a1-8c0d47e2f915",
+      "__expectedType__": "cc.TTFFont"
+    },
+    "_isSystemFontUsed": false,
     "_spacingX": 0,
     "_isItalic": false,
     "_isBold": false,
@@ -8569,7 +8587,7 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 12.0107421875,
+      "width": 9.14599609375,
       "height": 27.2
     },
     "_anchorPoint": {
@@ -8664,7 +8682,7 @@
     "_prefab": null,
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": -31.9,
+      "x": -34.547979736328124,
       "y": -17.399,
       "z": 0
     },
@@ -8792,7 +8810,7 @@
     "_prefab": null,
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": -18.4,
+      "x": -21.047979736328124,
       "y": -16.465,
       "z": 0
     },
@@ -8975,13 +8993,13 @@
     "_verticalAlign": 1,
     "_actualFontSize": 18,
     "_fontSize": 18,
-    "_fontFamily": "Arial",
+    "_fontFamily": "FRIZON",
     "_lineHeight": 28,
     "_overflow": 0,
     "_enableWrapText": true,
     "_font": {
-      "__uuid__": "78e6d26a-d021-47fc-a7c0-14fee21869e1",
-      "__expectedType__": "cc.BitmapFont"
+      "__uuid__": "c4a8e1d2-7b36-4f90-9c15-2e6d8a0b47f3",
+      "__expectedType__": "cc.TTFFont"
     },
     "_isSystemFontUsed": false,
     "_spacingX": -3,
@@ -9040,8 +9058,8 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 50,
-      "height": 28
+      "width": 55.29595947265625,
+      "height": 35.28
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -9107,7 +9125,7 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 77,
+      "width": 82.29595947265625,
       "height": 81
     },
     "_anchorPoint": {
@@ -9919,12 +9937,15 @@
     "_verticalAlign": 1,
     "_actualFontSize": 18,
     "_fontSize": 18,
-    "_fontFamily": "Arial",
+    "_fontFamily": "有愛圓體 CN Wc Md",
     "_lineHeight": 20,
     "_overflow": 0,
     "_enableWrapText": true,
-    "_font": null,
-    "_isSystemFontUsed": true,
+    "_font": {
+      "__uuid__": "a91f3c70-5e24-4d8b-b6a1-8c0d47e2f915",
+      "__expectedType__": "cc.TTFFont"
+    },
+    "_isSystemFontUsed": false,
     "_spacingX": 0,
     "_isItalic": false,
     "_isBold": false,
@@ -9993,7 +10014,7 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 12.0107421875,
+      "width": 9.14599609375,
       "height": 27.2
     },
     "_anchorPoint": {
@@ -10088,7 +10109,7 @@
     "_prefab": null,
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": -31.9,
+      "x": -34.547979736328124,
       "y": -17.399,
       "z": 0
     },
@@ -10216,7 +10237,7 @@
     "_prefab": null,
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": -18.4,
+      "x": -21.047979736328124,
       "y": -16.465,
       "z": 0
     },
@@ -10399,13 +10420,13 @@
     "_verticalAlign": 1,
     "_actualFontSize": 18,
     "_fontSize": 18,
-    "_fontFamily": "Arial",
+    "_fontFamily": "FRIZON",
     "_lineHeight": 28,
     "_overflow": 0,
     "_enableWrapText": true,
     "_font": {
-      "__uuid__": "78e6d26a-d021-47fc-a7c0-14fee21869e1",
-      "__expectedType__": "cc.BitmapFont"
+      "__uuid__": "c4a8e1d2-7b36-4f90-9c15-2e6d8a0b47f3",
+      "__expectedType__": "cc.TTFFont"
     },
     "_isSystemFontUsed": false,
     "_spacingX": -3,
@@ -10464,8 +10485,8 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 50,
-      "height": 28
+      "width": 55.29595947265625,
+      "height": 35.28
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -10531,7 +10552,7 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 77,
+      "width": 82.29595947265625,
       "height": 81
     },
     "_anchorPoint": {
@@ -11343,12 +11364,15 @@
     "_verticalAlign": 1,
     "_actualFontSize": 18,
     "_fontSize": 18,
-    "_fontFamily": "Arial",
+    "_fontFamily": "有愛圓體 CN Wc Md",
     "_lineHeight": 20,
     "_overflow": 0,
     "_enableWrapText": true,
-    "_font": null,
-    "_isSystemFontUsed": true,
+    "_font": {
+      "__uuid__": "a91f3c70-5e24-4d8b-b6a1-8c0d47e2f915",
+      "__expectedType__": "cc.TTFFont"
+    },
+    "_isSystemFontUsed": false,
     "_spacingX": 0,
     "_isItalic": false,
     "_isBold": false,
@@ -11417,7 +11441,7 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 12.0107421875,
+      "width": 9.14599609375,
       "height": 27.2
     },
     "_anchorPoint": {
@@ -11512,7 +11536,7 @@
     "_prefab": null,
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": -31.9,
+      "x": -34.547979736328124,
       "y": -17.399,
       "z": 0
     },
@@ -11640,7 +11664,7 @@
     "_prefab": null,
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": -18.4,
+      "x": -21.047979736328124,
       "y": -16.465,
       "z": 0
     },
@@ -11823,13 +11847,13 @@
     "_verticalAlign": 1,
     "_actualFontSize": 18,
     "_fontSize": 18,
-    "_fontFamily": "Arial",
+    "_fontFamily": "FRIZON",
     "_lineHeight": 28,
     "_overflow": 0,
     "_enableWrapText": true,
     "_font": {
-      "__uuid__": "78e6d26a-d021-47fc-a7c0-14fee21869e1",
-      "__expectedType__": "cc.BitmapFont"
+      "__uuid__": "c4a8e1d2-7b36-4f90-9c15-2e6d8a0b47f3",
+      "__expectedType__": "cc.TTFFont"
     },
     "_isSystemFontUsed": false,
     "_spacingX": -3,
@@ -11888,8 +11912,8 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 50,
-      "height": 28
+      "width": 55.29595947265625,
+      "height": 35.28
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -11955,7 +11979,7 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 77,
+      "width": 82.29595947265625,
       "height": 81
     },
     "_anchorPoint": {
@@ -12767,12 +12791,15 @@
     "_verticalAlign": 1,
     "_actualFontSize": 18,
     "_fontSize": 18,
-    "_fontFamily": "Arial",
+    "_fontFamily": "有愛圓體 CN Wc Md",
     "_lineHeight": 20,
     "_overflow": 0,
     "_enableWrapText": true,
-    "_font": null,
-    "_isSystemFontUsed": true,
+    "_font": {
+      "__uuid__": "a91f3c70-5e24-4d8b-b6a1-8c0d47e2f915",
+      "__expectedType__": "cc.TTFFont"
+    },
+    "_isSystemFontUsed": false,
     "_spacingX": 0,
     "_isItalic": false,
     "_isBold": false,
@@ -12841,7 +12868,7 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 12.0107421875,
+      "width": 9.14599609375,
       "height": 27.2
     },
     "_anchorPoint": {
@@ -12936,7 +12963,7 @@
     "_prefab": null,
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": -31.9,
+      "x": -34.547979736328124,
       "y": -17.399,
       "z": 0
     },
@@ -13064,7 +13091,7 @@
     "_prefab": null,
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": -18.4,
+      "x": -21.047979736328124,
       "y": -16.465,
       "z": 0
     },
@@ -13247,13 +13274,13 @@
     "_verticalAlign": 1,
     "_actualFontSize": 18,
     "_fontSize": 18,
-    "_fontFamily": "Arial",
+    "_fontFamily": "FRIZON",
     "_lineHeight": 28,
     "_overflow": 0,
     "_enableWrapText": true,
     "_font": {
-      "__uuid__": "78e6d26a-d021-47fc-a7c0-14fee21869e1",
-      "__expectedType__": "cc.BitmapFont"
+      "__uuid__": "c4a8e1d2-7b36-4f90-9c15-2e6d8a0b47f3",
+      "__expectedType__": "cc.TTFFont"
     },
     "_isSystemFontUsed": false,
     "_spacingX": -3,
@@ -13312,8 +13339,8 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 50,
-      "height": 28
+      "width": 55.29595947265625,
+      "height": 35.28
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -13379,7 +13406,7 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 77,
+      "width": 82.29595947265625,
       "height": 81
     },
     "_anchorPoint": {
@@ -14191,12 +14218,15 @@
     "_verticalAlign": 1,
     "_actualFontSize": 18,
     "_fontSize": 18,
-    "_fontFamily": "Arial",
+    "_fontFamily": "有愛圓體 CN Wc Md",
     "_lineHeight": 20,
     "_overflow": 0,
     "_enableWrapText": true,
-    "_font": null,
-    "_isSystemFontUsed": true,
+    "_font": {
+      "__uuid__": "a91f3c70-5e24-4d8b-b6a1-8c0d47e2f915",
+      "__expectedType__": "cc.TTFFont"
+    },
+    "_isSystemFontUsed": false,
     "_spacingX": 0,
     "_isItalic": false,
     "_isBold": false,
@@ -14265,7 +14295,7 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 12.0107421875,
+      "width": 9.14599609375,
       "height": 27.2
     },
     "_anchorPoint": {
@@ -14360,7 +14390,7 @@
     "_prefab": null,
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": -31.9,
+      "x": -34.547979736328124,
       "y": -17.399,
       "z": 0
     },
@@ -14488,7 +14518,7 @@
     "_prefab": null,
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": -18.4,
+      "x": -21.047979736328124,
       "y": -16.465,
       "z": 0
     },
@@ -14671,13 +14701,13 @@
     "_verticalAlign": 1,
     "_actualFontSize": 18,
     "_fontSize": 18,
-    "_fontFamily": "Arial",
+    "_fontFamily": "FRIZON",
     "_lineHeight": 28,
     "_overflow": 0,
     "_enableWrapText": true,
     "_font": {
-      "__uuid__": "78e6d26a-d021-47fc-a7c0-14fee21869e1",
-      "__expectedType__": "cc.BitmapFont"
+      "__uuid__": "c4a8e1d2-7b36-4f90-9c15-2e6d8a0b47f3",
+      "__expectedType__": "cc.TTFFont"
     },
     "_isSystemFontUsed": false,
     "_spacingX": -3,
@@ -14736,8 +14766,8 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 50,
-      "height": 28
+      "width": 55.29595947265625,
+      "height": 35.28
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -14803,7 +14833,7 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 77,
+      "width": 82.29595947265625,
       "height": 81
     },
     "_anchorPoint": {
@@ -15615,12 +15645,15 @@
     "_verticalAlign": 1,
     "_actualFontSize": 18,
     "_fontSize": 18,
-    "_fontFamily": "Arial",
+    "_fontFamily": "有愛圓體 CN Wc Md",
     "_lineHeight": 20,
     "_overflow": 0,
     "_enableWrapText": true,
-    "_font": null,
-    "_isSystemFontUsed": true,
+    "_font": {
+      "__uuid__": "a91f3c70-5e24-4d8b-b6a1-8c0d47e2f915",
+      "__expectedType__": "cc.TTFFont"
+    },
+    "_isSystemFontUsed": false,
     "_spacingX": 0,
     "_isItalic": false,
     "_isBold": false,
@@ -15689,7 +15722,7 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 12.0107421875,
+      "width": 9.14599609375,
       "height": 27.2
     },
     "_anchorPoint": {
@@ -15784,7 +15817,7 @@
     "_prefab": null,
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": -31.9,
+      "x": -34.547979736328124,
       "y": -17.399,
       "z": 0
     },
@@ -15912,7 +15945,7 @@
     "_prefab": null,
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": -18.4,
+      "x": -21.047979736328124,
       "y": -16.465,
       "z": 0
     },
@@ -16095,13 +16128,13 @@
     "_verticalAlign": 1,
     "_actualFontSize": 18,
     "_fontSize": 18,
-    "_fontFamily": "Arial",
+    "_fontFamily": "FRIZON",
     "_lineHeight": 28,
     "_overflow": 0,
     "_enableWrapText": true,
     "_font": {
-      "__uuid__": "78e6d26a-d021-47fc-a7c0-14fee21869e1",
-      "__expectedType__": "cc.BitmapFont"
+      "__uuid__": "c4a8e1d2-7b36-4f90-9c15-2e6d8a0b47f3",
+      "__expectedType__": "cc.TTFFont"
     },
     "_isSystemFontUsed": false,
     "_spacingX": -3,
@@ -16160,8 +16193,8 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 50,
-      "height": 28
+      "width": 55.29595947265625,
+      "height": 35.28
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -16227,7 +16260,7 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 77,
+      "width": 82.29595947265625,
       "height": 81
     },
     "_anchorPoint": {
@@ -17039,12 +17072,15 @@
     "_verticalAlign": 1,
     "_actualFontSize": 18,
     "_fontSize": 18,
-    "_fontFamily": "Arial",
+    "_fontFamily": "有愛圓體 CN Wc Md",
     "_lineHeight": 20,
     "_overflow": 0,
     "_enableWrapText": true,
-    "_font": null,
-    "_isSystemFontUsed": true,
+    "_font": {
+      "__uuid__": "a91f3c70-5e24-4d8b-b6a1-8c0d47e2f915",
+      "__expectedType__": "cc.TTFFont"
+    },
+    "_isSystemFontUsed": false,
     "_spacingX": 0,
     "_isItalic": false,
     "_isBold": false,
@@ -17113,7 +17149,7 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 12.0107421875,
+      "width": 9.14599609375,
       "height": 27.2
     },
     "_anchorPoint": {
@@ -17208,7 +17244,7 @@
     "_prefab": null,
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": -31.9,
+      "x": -34.547979736328124,
       "y": -17.399,
       "z": 0
     },
@@ -17336,7 +17372,7 @@
     "_prefab": null,
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": -18.4,
+      "x": -21.047979736328124,
       "y": -16.465,
       "z": 0
     },
@@ -17519,13 +17555,13 @@
     "_verticalAlign": 1,
     "_actualFontSize": 18,
     "_fontSize": 18,
-    "_fontFamily": "Arial",
+    "_fontFamily": "FRIZON",
     "_lineHeight": 28,
     "_overflow": 0,
     "_enableWrapText": true,
     "_font": {
-      "__uuid__": "78e6d26a-d021-47fc-a7c0-14fee21869e1",
-      "__expectedType__": "cc.BitmapFont"
+      "__uuid__": "c4a8e1d2-7b36-4f90-9c15-2e6d8a0b47f3",
+      "__expectedType__": "cc.TTFFont"
     },
     "_isSystemFontUsed": false,
     "_spacingX": -3,
@@ -17584,8 +17620,8 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 50,
-      "height": 28
+      "width": 55.29595947265625,
+      "height": 35.28
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -17651,7 +17687,7 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 77,
+      "width": 82.29595947265625,
       "height": 81
     },
     "_anchorPoint": {
@@ -18664,7 +18700,7 @@
     "_lpos": {
       "__type__": "cc.Vec3",
       "x": -70.4,
-      "y": 118.71199999999999,
+      "y": 116.36299990844726,
       "z": 0
     },
     "_lrot": {
@@ -18727,9 +18763,9 @@
     },
     "_lscale": {
       "__type__": "cc.Vec3",
-      "x": 2,
-      "y": 2,
-      "z": 2
+      "x": 1,
+      "y": 1,
+      "z": 1
     },
     "_mobility": 0,
     "_layer": 1,
@@ -18742,7 +18778,7 @@
     "_id": "7fZtSjAsRIurvF08Ul67iB"
   },
   {
-    "__type__": "cc.Sprite",
+    "__type__": "cc.Label",
     "_name": "",
     "_objFlags": 0,
     "__editorExtras__": {},
@@ -18760,27 +18796,53 @@
     "_color": {
       "__type__": "cc.Color",
       "r": 255,
-      "g": 255,
-      "b": 255,
+      "g": 248,
+      "b": 220,
       "a": 255
     },
-    "_spriteFrame": {
-      "__uuid__": "5ea35216-9447-4ff5-9d05-6862463b7680@f9941",
-      "__expectedType__": "cc.SpriteFrame"
+    "_string": "×2",
+    "_horizontalAlign": 1,
+    "_verticalAlign": 1,
+    "_actualFontSize": 40,
+    "_fontSize": 40,
+    "_fontFamily": "有愛圓體 CN Wc Md",
+    "_lineHeight": 40,
+    "_overflow": 0,
+    "_enableWrapText": false,
+    "_font": {
+      "__uuid__": "a91f3c70-5e24-4d8b-b6a1-8c0d47e2f915",
+      "__expectedType__": "cc.TTFFont"
     },
-    "_type": 0,
-    "_fillType": 0,
-    "_sizeMode": 0,
-    "_fillCenter": {
+    "_isSystemFontUsed": false,
+    "_spacingX": 0,
+    "_isItalic": false,
+    "_isBold": false,
+    "_isUnderline": false,
+    "_underlineHeight": 0,
+    "_cacheMode": 0,
+    "_enableOutline": true,
+    "_outlineColor": {
+      "__type__": "cc.Color",
+      "r": 34,
+      "g": 20,
+      "b": 50,
+      "a": 255
+    },
+    "_outlineWidth": 3,
+    "_enableShadow": false,
+    "_shadowColor": {
+      "__type__": "cc.Color",
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 255
+    },
+    "_shadowOffset": {
       "__type__": "cc.Vec2",
       "x": 0,
       "y": 0
     },
-    "_fillStart": 0,
-    "_fillRange": 0,
-    "_isTrimmedMode": true,
-    "_useGrayscale": false,
-    "_atlas": null,
+    "_shadowBlur": 0,
     "_id": "b7yOUjh/VF5I0K98y98Kj5"
   },
   {
@@ -18808,8 +18870,8 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 43,
-      "height": 16
+      "width": 45.399993896484375,
+      "height": 56.4
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -18952,13 +19014,13 @@
     "_verticalAlign": 1,
     "_actualFontSize": 22,
     "_fontSize": 22,
-    "_fontFamily": "Arial",
+    "_fontFamily": "FRIZON",
     "_lineHeight": 25,
     "_overflow": 0,
     "_enableWrapText": false,
     "_font": {
-      "__uuid__": "78e6d26a-d021-47fc-a7c0-14fee21869e1",
-      "__expectedType__": "cc.BitmapFont"
+      "__uuid__": "c4a8e1d2-7b36-4f90-9c15-2e6d8a0b47f3",
+      "__expectedType__": "cc.TTFFont"
     },
     "_isSystemFontUsed": false,
     "_spacingX": -3,
@@ -19017,8 +19079,8 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 91.44,
-      "height": 25
+      "width": 108.37197875976562,
+      "height": 31.5
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -19499,7 +19561,7 @@
     "_id": "b1wcz+Hh5GwYVPtGdtFSz4"
   },
   {
-    "__type__": "cc.Sprite",
+    "__type__": "cc.Label",
     "_name": "",
     "_objFlags": 0,
     "__editorExtras__": {},
@@ -19517,27 +19579,53 @@
     "_color": {
       "__type__": "cc.Color",
       "r": 255,
-      "g": 255,
-      "b": 255,
+      "g": 248,
+      "b": 220,
       "a": 255
     },
-    "_spriteFrame": {
-      "__uuid__": "fbca1e8b-e6c6-4c40-ba5b-a4c9c1174422@f9941",
-      "__expectedType__": "cc.SpriteFrame"
+    "_string": "商店",
+    "_horizontalAlign": 1,
+    "_verticalAlign": 1,
+    "_actualFontSize": 28,
+    "_fontSize": 28,
+    "_fontFamily": "有愛圓體 CN Wc Md",
+    "_lineHeight": 28,
+    "_overflow": 0,
+    "_enableWrapText": false,
+    "_font": {
+      "__uuid__": "a91f3c70-5e24-4d8b-b6a1-8c0d47e2f915",
+      "__expectedType__": "cc.TTFFont"
     },
-    "_type": 0,
-    "_fillType": 0,
-    "_sizeMode": 1,
-    "_fillCenter": {
+    "_isSystemFontUsed": false,
+    "_spacingX": 2,
+    "_isItalic": false,
+    "_isBold": false,
+    "_isUnderline": false,
+    "_underlineHeight": 0,
+    "_cacheMode": 0,
+    "_enableOutline": true,
+    "_outlineColor": {
+      "__type__": "cc.Color",
+      "r": 34,
+      "g": 20,
+      "b": 50,
+      "a": 255
+    },
+    "_outlineWidth": 3,
+    "_enableShadow": false,
+    "_shadowColor": {
+      "__type__": "cc.Color",
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 255
+    },
+    "_shadowOffset": {
       "__type__": "cc.Vec2",
       "x": 0,
       "y": 0
     },
-    "_fillStart": 0,
-    "_fillRange": 0,
-    "_isTrimmedMode": true,
-    "_useGrayscale": false,
-    "_atlas": null,
+    "_shadowBlur": 0,
     "_id": "78dkPGu9dGs6GkdI8puNqk"
   },
   {
@@ -19565,8 +19653,8 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 63,
-      "height": 33
+      "width": 62,
+      "height": 41.28
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -20101,13 +20189,13 @@
     "_verticalAlign": 1,
     "_actualFontSize": 32,
     "_fontSize": 32,
-    "_fontFamily": "Arial",
+    "_fontFamily": "FRIZON",
     "_lineHeight": 32,
     "_overflow": 0,
     "_enableWrapText": true,
     "_font": {
-      "__uuid__": "78e6d26a-d021-47fc-a7c0-14fee21869e1",
-      "__expectedType__": "cc.BitmapFont"
+      "__uuid__": "c4a8e1d2-7b36-4f90-9c15-2e6d8a0b47f3",
+      "__expectedType__": "cc.TTFFont"
     },
     "_isSystemFontUsed": false,
     "_spacingX": -5,
@@ -20166,8 +20254,8 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 56.67,
-      "height": 32
+      "width": 55.67999267578125,
+      "height": 40.32
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -20785,8 +20873,8 @@
     },
     "_lscale": {
       "__type__": "cc.Vec3",
-      "x": 0.9,
-      "y": 0.9,
+      "x": 1,
+      "y": 1,
       "z": 1
     },
     "_mobility": 0,
@@ -20800,7 +20888,7 @@
     "_id": "c6Hxrg90ZP0J2ZpdhO+nIz"
   },
   {
-    "__type__": "cc.Sprite",
+    "__type__": "cc.Label",
     "_name": "",
     "_objFlags": 0,
     "__editorExtras__": {},
@@ -20818,27 +20906,53 @@
     "_color": {
       "__type__": "cc.Color",
       "r": 255,
-      "g": 255,
-      "b": 255,
+      "g": 248,
+      "b": 220,
       "a": 255
     },
-    "_spriteFrame": {
-      "__uuid__": "5053f131-8aa6-44e9-8b9d-a38d5b3e1fe5@f9941",
-      "__expectedType__": "cc.SpriteFrame"
+    "_string": "狂暴",
+    "_horizontalAlign": 1,
+    "_verticalAlign": 1,
+    "_actualFontSize": 28,
+    "_fontSize": 28,
+    "_fontFamily": "有愛圓體 CN Wc Md",
+    "_lineHeight": 28,
+    "_overflow": 0,
+    "_enableWrapText": false,
+    "_font": {
+      "__uuid__": "a91f3c70-5e24-4d8b-b6a1-8c0d47e2f915",
+      "__expectedType__": "cc.TTFFont"
     },
-    "_type": 0,
-    "_fillType": 0,
-    "_sizeMode": 1,
-    "_fillCenter": {
+    "_isSystemFontUsed": false,
+    "_spacingX": 2,
+    "_isItalic": false,
+    "_isBold": false,
+    "_isUnderline": false,
+    "_underlineHeight": 0,
+    "_cacheMode": 0,
+    "_enableOutline": true,
+    "_outlineColor": {
+      "__type__": "cc.Color",
+      "r": 34,
+      "g": 20,
+      "b": 50,
+      "a": 255
+    },
+    "_outlineWidth": 3,
+    "_enableShadow": false,
+    "_shadowColor": {
+      "__type__": "cc.Color",
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 255
+    },
+    "_shadowOffset": {
       "__type__": "cc.Vec2",
       "x": 0,
       "y": 0
     },
-    "_fillStart": 0,
-    "_fillRange": 0,
-    "_isTrimmedMode": true,
-    "_useGrayscale": false,
-    "_atlas": null,
+    "_shadowBlur": 0,
     "_id": "c0FEdos/xNIrkIrZyySsyv"
   },
   {
@@ -20867,7 +20981,7 @@
     "_contentSize": {
       "__type__": "cc.Size",
       "width": 62,
-      "height": 33
+      "height": 41.28
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -20955,13 +21069,13 @@
     "_verticalAlign": 1,
     "_actualFontSize": 22,
     "_fontSize": 22,
-    "_fontFamily": "Arial",
+    "_fontFamily": "FRIZON",
     "_lineHeight": 25,
     "_overflow": 0,
     "_enableWrapText": true,
     "_font": {
-      "__uuid__": "78e6d26a-d021-47fc-a7c0-14fee21869e1",
-      "__expectedType__": "cc.BitmapFont"
+      "__uuid__": "c4a8e1d2-7b36-4f90-9c15-2e6d8a0b47f3",
+      "__expectedType__": "cc.TTFFont"
     },
     "_isSystemFontUsed": false,
     "_spacingX": -3,
@@ -21020,8 +21134,8 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 59.5,
-      "height": 25
+      "width": 70.57598876953125,
+      "height": 31.5
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -21556,13 +21670,13 @@
     "_verticalAlign": 1,
     "_actualFontSize": 22,
     "_fontSize": 22,
-    "_fontFamily": "Arial",
+    "_fontFamily": "FRIZON",
     "_lineHeight": 25,
     "_overflow": 0,
     "_enableWrapText": true,
     "_font": {
-      "__uuid__": "78e6d26a-d021-47fc-a7c0-14fee21869e1",
-      "__expectedType__": "cc.BitmapFont"
+      "__uuid__": "c4a8e1d2-7b36-4f90-9c15-2e6d8a0b47f3",
+      "__expectedType__": "cc.TTFFont"
     },
     "_isSystemFontUsed": false,
     "_spacingX": -3,
@@ -21621,8 +21735,8 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 59.5,
-      "height": 25
+      "width": 70.57598876953125,
+      "height": 31.5
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -23032,7 +23146,7 @@
     "_lpos": {
       "__type__": "cc.Vec3",
       "x": 285.53099999999995,
-      "y": -66,
+      "y": -66.00000038146973,
       "z": 0
     },
     "_lrot": {
@@ -23137,12 +23251,15 @@
     "_verticalAlign": 1,
     "_actualFontSize": 23,
     "_fontSize": 23,
-    "_fontFamily": "Arial",
+    "_fontFamily": "有愛圓體 CN Wc Md",
     "_lineHeight": 35,
     "_overflow": 0,
     "_enableWrapText": true,
-    "_font": null,
-    "_isSystemFontUsed": true,
+    "_font": {
+      "__uuid__": "a91f3c70-5e24-4d8b-b6a1-8c0d47e2f915",
+      "__expectedType__": "cc.TTFFont"
+    },
+    "_isSystemFontUsed": false,
     "_spacingX": 0,
     "_isItalic": false,
     "_isBold": true,
@@ -23611,12 +23728,15 @@
     "_verticalAlign": 1,
     "_actualFontSize": 0,
     "_fontSize": 25,
-    "_fontFamily": "Arial",
+    "_fontFamily": "有愛圓體 CN Wc Md",
     "_lineHeight": 30,
     "_overflow": 0,
     "_enableWrapText": true,
-    "_font": null,
-    "_isSystemFontUsed": true,
+    "_font": {
+      "__uuid__": "a91f3c70-5e24-4d8b-b6a1-8c0d47e2f915",
+      "__expectedType__": "cc.TTFFont"
+    },
+    "_isSystemFontUsed": false,
     "_spacingX": 0,
     "_isItalic": false,
     "_isBold": true,
@@ -23777,12 +23897,15 @@
     "_verticalAlign": 1,
     "_actualFontSize": 0,
     "_fontSize": 20,
-    "_fontFamily": "Arial",
+    "_fontFamily": "有愛圓體 CN Wc Md",
     "_lineHeight": 25,
     "_overflow": 0,
     "_enableWrapText": true,
-    "_font": null,
-    "_isSystemFontUsed": true,
+    "_font": {
+      "__uuid__": "a91f3c70-5e24-4d8b-b6a1-8c0d47e2f915",
+      "__expectedType__": "cc.TTFFont"
+    },
+    "_isSystemFontUsed": false,
     "_spacingX": 0,
     "_isItalic": false,
     "_isBold": true,
@@ -24362,13 +24485,13 @@
     "_verticalAlign": 1,
     "_actualFontSize": 28,
     "_fontSize": 28,
-    "_fontFamily": "Arial",
+    "_fontFamily": "FRIZON",
     "_lineHeight": 28,
     "_overflow": 0,
     "_enableWrapText": true,
     "_font": {
-      "__uuid__": "78e6d26a-d021-47fc-a7c0-14fee21869e1",
-      "__expectedType__": "cc.BitmapFont"
+      "__uuid__": "c4a8e1d2-7b36-4f90-9c15-2e6d8a0b47f3",
+      "__expectedType__": "cc.TTFFont"
     },
     "_isSystemFontUsed": false,
     "_spacingX": -3,
@@ -24427,8 +24550,8 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 97.78,
-      "height": 28
+      "width": 103.54396057128906,
+      "height": 35.28
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -24815,13 +24938,13 @@
     "_verticalAlign": 1,
     "_actualFontSize": 28,
     "_fontSize": 28,
-    "_fontFamily": "Arial",
+    "_fontFamily": "FRIZON",
     "_lineHeight": 28,
     "_overflow": 0,
     "_enableWrapText": true,
     "_font": {
-      "__uuid__": "78e6d26a-d021-47fc-a7c0-14fee21869e1",
-      "__expectedType__": "cc.BitmapFont"
+      "__uuid__": "c4a8e1d2-7b36-4f90-9c15-2e6d8a0b47f3",
+      "__expectedType__": "cc.TTFFont"
     },
     "_isSystemFontUsed": false,
     "_spacingX": -3,
@@ -24880,8 +25003,8 @@
     "__prefab": null,
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 97.78,
-      "height": 28
+      "width": 103.54396057128906,
+      "height": 35.28
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -25200,7 +25323,7 @@
         "__id__": 772
       },
       {
-        "__id__": 778
+        "__id__": 784
       }
     ],
     "_active": true,
@@ -25502,15 +25625,15 @@
     "_string": "999",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
-    "_actualFontSize": 15,
+    "_actualFontSize": 12,
     "_fontSize": 25,
-    "_fontFamily": "Arial",
+    "_fontFamily": "FRIZON",
     "_lineHeight": 30,
     "_overflow": 2,
     "_enableWrapText": false,
     "_font": {
-      "__uuid__": "78e6d26a-d021-47fc-a7c0-14fee21869e1",
-      "__expectedType__": "cc.BitmapFont"
+      "__uuid__": "c4a8e1d2-7b36-4f90-9c15-2e6d8a0b47f3",
+      "__expectedType__": "cc.TTFFont"
     },
     "_isSystemFontUsed": false,
     "_spacingX": -3,
@@ -25788,15 +25911,15 @@
     "_string": "999",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
-    "_actualFontSize": 15,
+    "_actualFontSize": 12,
     "_fontSize": 25,
-    "_fontFamily": "Arial",
+    "_fontFamily": "FRIZON",
     "_lineHeight": 30,
     "_overflow": 2,
     "_enableWrapText": false,
     "_font": {
-      "__uuid__": "78e6d26a-d021-47fc-a7c0-14fee21869e1",
-      "__expectedType__": "cc.BitmapFont"
+      "__uuid__": "c4a8e1d2-7b36-4f90-9c15-2e6d8a0b47f3",
+      "__expectedType__": "cc.TTFFont"
     },
     "_isSystemFontUsed": false,
     "_spacingX": -3,
@@ -25961,13 +26084,13 @@
     "_active": true,
     "_components": [
       {
-        "__id__": 785
+        "__id__": 781
       },
       {
-        "__id__": 786
+        "__id__": 782
       },
       {
-        "__id__": 787
+        "__id__": 783
       }
     ],
     "_prefab": null,
@@ -26077,15 +26200,15 @@
     "_string": "999",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
-    "_actualFontSize": 21,
+    "_actualFontSize": 18,
     "_fontSize": 25,
-    "_fontFamily": "Arial",
+    "_fontFamily": "FRIZON",
     "_lineHeight": 30,
     "_overflow": 2,
     "_enableWrapText": false,
     "_font": {
-      "__uuid__": "78e6d26a-d021-47fc-a7c0-14fee21869e1",
-      "__expectedType__": "cc.BitmapFont"
+      "__uuid__": "c4a8e1d2-7b36-4f90-9c15-2e6d8a0b47f3",
+      "__expectedType__": "cc.TTFFont"
     },
     "_isSystemFontUsed": false,
     "_spacingX": -3,
@@ -26166,13 +26289,13 @@
     "_active": false,
     "_components": [
       {
-        "__id__": 782
+        "__id__": 778
       },
       {
-        "__id__": 783
+        "__id__": 779
       },
       {
-        "__id__": 784
+        "__id__": 780
       }
     ],
     "_prefab": null,
@@ -26204,157 +26327,6 @@
       "z": 0
     },
     "_id": "fdaDx3y6tEkqpi3ZUG/ABZ"
-  },
-  {
-    "__type__": "cc.Node",
-    "_name": "lbl_level",
-    "_objFlags": 0,
-    "__editorExtras__": {},
-    "_parent": {
-      "__id__": 751
-    },
-    "_children": [],
-    "_active": true,
-    "_components": [
-      {
-        "__id__": 779
-      },
-      {
-        "__id__": 780
-      },
-      {
-        "__id__": 781
-      }
-    ],
-    "_prefab": null,
-    "_lpos": {
-      "__type__": "cc.Vec3",
-      "x": 0,
-      "y": 56,
-      "z": 0
-    },
-    "_lrot": {
-      "__type__": "cc.Quat",
-      "x": 0,
-      "y": 0,
-      "z": 0,
-      "w": 1
-    },
-    "_lscale": {
-      "__type__": "cc.Vec3",
-      "x": 1,
-      "y": 1,
-      "z": 1
-    },
-    "_mobility": 0,
-    "_layer": 1,
-    "_euler": {
-      "__type__": "cc.Vec3",
-      "x": 0,
-      "y": 0,
-      "z": 0
-    },
-    "_id": "beRLxSwZhDh4/WoCuJm2la"
-  },
-  {
-    "__type__": "cc.Label",
-    "_name": "",
-    "_objFlags": 0,
-    "__editorExtras__": {},
-    "node": {
-      "__id__": 778
-    },
-    "_enabled": true,
-    "__prefab": null,
-    "_customMaterial": {
-      "__uuid__": "fda095cb-831d-4601-ad94-846013963de8",
-      "__expectedType__": "cc.Material"
-    },
-    "_srcBlendFactor": 2,
-    "_dstBlendFactor": 4,
-    "_color": {
-      "__type__": "cc.Color",
-      "r": 255,
-      "g": 224,
-      "b": 151,
-      "a": 255
-    },
-    "_string": "第1关",
-    "_horizontalAlign": 1,
-    "_verticalAlign": 1,
-    "_actualFontSize": 24,
-    "_fontSize": 24,
-    "_fontFamily": "Arial",
-    "_lineHeight": 30,
-    "_overflow": 0,
-    "_enableWrapText": false,
-    "_font": null,
-    "_isSystemFontUsed": true,
-    "_spacingX": 0,
-    "_isItalic": false,
-    "_isBold": false,
-    "_isUnderline": false,
-    "_underlineHeight": 0,
-    "_cacheMode": 0,
-    "_enableOutline": true,
-    "_outlineColor": {
-      "__type__": "cc.Color",
-      "r": 72,
-      "g": 36,
-      "b": 18,
-      "a": 255
-    },
-    "_outlineWidth": 2,
-    "_enableShadow": false,
-    "_shadowColor": {
-      "__type__": "cc.Color",
-      "r": 0,
-      "g": 0,
-      "b": 0,
-      "a": 255
-    },
-    "_shadowOffset": {
-      "__type__": "cc.Vec2",
-      "x": 2,
-      "y": 2
-    },
-    "_shadowBlur": 2,
-    "_id": "d7THXTCWJFm60ZMeTi5E1m"
-  },
-  {
-    "__type__": "cc.UIOpacity",
-    "_name": "",
-    "_objFlags": 0,
-    "__editorExtras__": {},
-    "node": {
-      "__id__": 778
-    },
-    "_enabled": true,
-    "__prefab": null,
-    "_opacity": 255,
-    "_id": "e1s9TprBlFYLzpZxgXoWCY"
-  },
-  {
-    "__type__": "cc.UITransform",
-    "_name": "",
-    "_objFlags": 0,
-    "__editorExtras__": {},
-    "node": {
-      "__id__": 778
-    },
-    "_enabled": true,
-    "__prefab": null,
-    "_contentSize": {
-      "__type__": "cc.Size",
-      "width": 180,
-      "height": 36
-    },
-    "_anchorPoint": {
-      "__type__": "cc.Vec2",
-      "x": 0.5,
-      "y": 0.5
-    },
-    "_id": "9bU8jUQzhPg7pf/KmooLXe"
   },
   {
     "__type__": "cc.Sprite",
@@ -26509,6 +26481,160 @@
       "y": 0.5
     },
     "_id": "efdxfKsrZJQrhAZ9Q45VAU"
+  },
+  {
+    "__type__": "cc.Node",
+    "_name": "lbl_level",
+    "_objFlags": 0,
+    "__editorExtras__": {},
+    "_parent": {
+      "__id__": 751
+    },
+    "_children": [],
+    "_active": true,
+    "_components": [
+      {
+        "__id__": 785
+      },
+      {
+        "__id__": 786
+      },
+      {
+        "__id__": 787
+      }
+    ],
+    "_prefab": null,
+    "_lpos": {
+      "__type__": "cc.Vec3",
+      "x": 0,
+      "y": 56,
+      "z": 0
+    },
+    "_lrot": {
+      "__type__": "cc.Quat",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "w": 1
+    },
+    "_lscale": {
+      "__type__": "cc.Vec3",
+      "x": 1,
+      "y": 1,
+      "z": 1
+    },
+    "_mobility": 0,
+    "_layer": 1,
+    "_euler": {
+      "__type__": "cc.Vec3",
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "_id": "beRLxSwZhDh4/WoCuJm2la"
+  },
+  {
+    "__type__": "cc.Label",
+    "_name": "",
+    "_objFlags": 0,
+    "__editorExtras__": {},
+    "node": {
+      "__id__": 784
+    },
+    "_enabled": true,
+    "__prefab": null,
+    "_customMaterial": {
+      "__uuid__": "fda095cb-831d-4601-ad94-846013963de8",
+      "__expectedType__": "cc.Material"
+    },
+    "_srcBlendFactor": 2,
+    "_dstBlendFactor": 4,
+    "_color": {
+      "__type__": "cc.Color",
+      "r": 255,
+      "g": 224,
+      "b": 151,
+      "a": 255
+    },
+    "_string": "第1关",
+    "_horizontalAlign": 1,
+    "_verticalAlign": 1,
+    "_actualFontSize": 24,
+    "_fontSize": 24,
+    "_fontFamily": "有愛圓體 CN Wc Md",
+    "_lineHeight": 30,
+    "_overflow": 0,
+    "_enableWrapText": false,
+    "_font": {
+      "__uuid__": "a91f3c70-5e24-4d8b-b6a1-8c0d47e2f915",
+      "__expectedType__": "cc.TTFFont"
+    },
+    "_isSystemFontUsed": false,
+    "_spacingX": 0,
+    "_isItalic": false,
+    "_isBold": false,
+    "_isUnderline": false,
+    "_underlineHeight": 0,
+    "_cacheMode": 0,
+    "_enableOutline": true,
+    "_outlineColor": {
+      "__type__": "cc.Color",
+      "r": 72,
+      "g": 36,
+      "b": 18,
+      "a": 255
+    },
+    "_outlineWidth": 2,
+    "_enableShadow": false,
+    "_shadowColor": {
+      "__type__": "cc.Color",
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 255
+    },
+    "_shadowOffset": {
+      "__type__": "cc.Vec2",
+      "x": 2,
+      "y": 2
+    },
+    "_shadowBlur": 2,
+    "_id": "d7THXTCWJFm60ZMeTi5E1m"
+  },
+  {
+    "__type__": "cc.UIOpacity",
+    "_name": "",
+    "_objFlags": 0,
+    "__editorExtras__": {},
+    "node": {
+      "__id__": 784
+    },
+    "_enabled": true,
+    "__prefab": null,
+    "_opacity": 255,
+    "_id": "e1s9TprBlFYLzpZxgXoWCY"
+  },
+  {
+    "__type__": "cc.UITransform",
+    "_name": "",
+    "_objFlags": 0,
+    "__editorExtras__": {},
+    "node": {
+      "__id__": 784
+    },
+    "_enabled": true,
+    "__prefab": null,
+    "_contentSize": {
+      "__type__": "cc.Size",
+      "width": 61.52799987792969,
+      "height": 41.8
+    },
+    "_anchorPoint": {
+      "__type__": "cc.Vec2",
+      "x": 0.5,
+      "y": 0.5
+    },
+    "_id": "9bU8jUQzhPg7pf/KmooLXe"
   },
   {
     "__type__": "cc.Widget",
