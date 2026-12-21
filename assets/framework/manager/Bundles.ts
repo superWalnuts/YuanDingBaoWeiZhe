@@ -12,7 +12,8 @@ const HOME_PREFAB = new Set([
 
 export default class Bundles {
     static async loadAll(): Promise<void> {
-        for (const name of ['Common', 'Home', 'Game']) {
+        // Home 依赖 Common 和 adbundle，Game 再依赖 Home。被依赖的包必须先加载，否则取资源会报 Please load bundle adbundle first。
+        for (const name of ['adbundle', 'Common', 'Home', 'Game']) {
             await this.loadBundle(name);
         }
     }

@@ -71,6 +71,17 @@ export default class Loading extends BaseUI {
             this.layoutCertification(nodes[0]);
             return;
         }
+        void this.loadCertification();
+    }
+
+    private async loadCertification() {
+        try {
+            await Bundles.loadBundle('adbundle');
+        } catch (e) {
+            console.warn(e);
+            return;
+        }
+        if (!this.node.isValid) return;
         assetManager.loadAny({ uuid: "cba02f1c-30a0-44c4-a3c3-a4472aa818f9" }, (err, prefab: Prefab) => {
             if (err || !prefab || !this.node.isValid) return;
             const already = this.collectCertification(this.node);

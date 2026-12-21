@@ -172,8 +172,8 @@
         "progress": 1,
         "state": "success",
         "stage": "build",
-        "message": "2026-12-21 23:41:20 build -> make success in 8 s!",
-        "detailMessage": "name include usr_main.rpk\r\r\r",
+        "message": "2026-12-21 23:48:04 build -> make success in 8 s!",
+        "detailMessage": "### 开始签名rpk ###: usr_Home\r\r\r",
         "options": {
           "name": "园丁保卫者",
           "server": "",
@@ -243,7 +243,7 @@
           "taskId": "1797865080383",
           "logDest": "project://temp/builder/log/oppo-mini-game12-21-2026 22-58.log"
         },
-        "time": "12-21-2026 23:41:11",
+        "time": "12-21-2026 23:47:55",
         "dirty": false
       }
     }
