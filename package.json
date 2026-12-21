@@ -11,5 +11,8 @@
     }
   },
   "_sourceId": "09105133-df20-4241-afd6-cb02aad711dc",
-  "_storeId": "ace1bfb03236faf34c621833112d1cbd"
+  "_storeId": "ace1bfb03236faf34c621833112d1cbd",
+  "dependencies": {
+    "js-base64": "^3.7.5"
+  }
 }

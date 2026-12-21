@@ -1,0 +1,67 @@
+{
+  "package_version": 2,
+  "version": "1.8.0",
+  "name": "imager",
+  "description": "i18n:imager.description",
+  "main": "./dist/index.js",
+  "devDependencies": {
+    "@types/node": "^16.0.1",
+    "typescript": "^4.3.4"
+  },
+  "author": "50353438",
+  "editor": ">=3.1.0",
+  "scripts": {
+    "build": "tsc -b",
+    "watch": "tsc -w"
+  },
+  "panels": {
+    "setPathPanel": {
+      "title": "图片压缩",
+      "main": "./dist/panel/panel.js",
+      "size": {
+        "width": 600,
+        "height": 500
+      }
+    }
+  },
+  "contributions": {
+    "menu": [
+      {
+        "path": "i18n:menu.extension/超强图片压缩",
+        "label": "开始压缩",
+        "message": "start-compress"
+      },
+      {
+        "path": "i18n:menu.extension/超强图片压缩",
+        "label": "设置面板",
+        "message": "open-panel"
+      }
+    ],
+    "shortcuts": [
+      {
+        "message": "start-compress",
+        "win": "f1",
+        "mac": "ctrl+1"
+      },
+      {
+        "message": "open-panel",
+        "win": "f2",
+        "mac": "ctrl+2"
+      }
+    ],
+    "messages": {
+      "start-compress": {
+        "methods": [
+          "startCompress"
+        ]
+      },
+      "open-panel": {
+        "methods": [
+          "showPanel"
+        ]
+      }
+    },
+    "builder": "./dist/builder/builder.js"
+  },
+  "_storeId": "bdd6ae00bba35e22ae644600442af56e"
+}

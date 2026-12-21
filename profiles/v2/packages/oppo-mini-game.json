@@ -1,0 +1,30 @@
+{
+  "__version__": "1.0.3",
+  "builder": {
+    "common": {
+      "buildPath": "project://build",
+      "outputName": "oppo-mini-game",
+      "mainBundleCompressionType": "subpackage",
+      "mainBundleIsRemote": false,
+      "platform": "oppo-mini-game",
+      "name": "园丁保卫者",
+      "useSplashScreen": false,
+      "inlineEnum": false,
+      "startScene": "339a09db-d191-4161-9d7e-0b4bdfaa0194"
+    },
+    "options": {
+      "oppo-mini-game": {
+        "package": "com.evolution.yuandingbaoweizhe.nearme.gamecenter",
+        "icon": "/Users/rocyang/WorkSpace/Project/GuangRongJinHua/YuanDingBaoWeiZhe/other/logo/logo256.png",
+        "versionName": "1.0.0",
+        "versionCode": "1000",
+        "minPlatformVersion": "1060",
+        "deviceOrientation": "portrait",
+        "useDebugKey": false,
+        "privatePemPath": "/Users/rocyang/WorkSpace/Project/GuangRongJinHua/YuanDingBaoWeiZhe/other/sign/private.pem",
+        "certificatePemPath": "/Users/rocyang/WorkSpace/Project/GuangRongJinHua/YuanDingBaoWeiZhe/other/sign/certificate.pem",
+        "__version__": "1.0.1"
+      }
+    }
+  }
+}

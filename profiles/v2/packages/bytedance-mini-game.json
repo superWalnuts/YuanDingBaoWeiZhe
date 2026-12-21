@@ -4,7 +4,9 @@
     "common": {
       "buildPath": "project://build",
       "outputName": "bytedance-mini-game",
-      "mainBundleCompressionType": "merge_dep",
+      "mainBundleCompressionType": "subpackage",
+      "mainBundleIsRemote": false,
+      "name": "园丁保卫者",
       "platform": "bytedance-mini-game"
     },
     "taskOptionsMap": {

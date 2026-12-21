@@ -33,7 +33,7 @@
         "message": "2026-5-9 13:45:30 build success in 47 s!",
         "detailMessage": "handle single json\r",
         "options": {
-          "name": "合成植物打僵尸-cocos3.8.6",
+          "name": "园丁保卫者",
           "server": "",
           "engineModulesConfigKey": "defaultConfig",
           "platform": "bytedance-mini-game",
@@ -104,7 +104,7 @@
         "message": "2026-5-9 15:15:13 build success in 10 s!",
         "detailMessage": "// ---- build task cocos-service：onBeforeCompressSettings ----\r",
         "options": {
-          "name": "合成植物打僵尸-cocos3.8.6",
+          "name": "园丁保卫者",
           "server": "",
           "engineModulesConfigKey": "defaultConfig",
           "platform": "web-mobile",

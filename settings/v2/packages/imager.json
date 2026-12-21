@@ -1,0 +1,9 @@
+{
+  "__version__": "1.8.0",
+  "outDir": "/Users/rocyang/WorkSpace/Project/GuangRongJinHua/YuanDingBaoWeiZhe/imageCache",
+  "exts": "png,jpg",
+  "ignores": "",
+  "minSize": 0.02,
+  "maxSize": 10,
+  "isAutoStart": "1"
+}
