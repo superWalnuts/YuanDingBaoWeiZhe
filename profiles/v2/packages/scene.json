@@ -27,7 +27,9 @@
   },
   "__version__": "1.0.3",
   "builder": {
-    "taskOptionsMap": {},
+    "taskOptionsMap": {
+      "1797865080384": null
+    },
     "__version__": "1.3.9"
   },
   "snap-configs": {
